@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Quality Plant Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#e5edf8;font-family:Arial,sans-serif}
+header{padding:22px 30px;background:#111d30;border-bottom:1px solid #263750}
+header h1{margin:0;color:#45d6c5;font-size:25px}
+header p{color:#9aabc2;margin:8px 0 0}
+.container{padding:25px;max-width:1400px;margin:auto}
+.status{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.pill{background:#17263b;padding:12px 18px;border-radius:9px;color:#c6d5e8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:#142238;border:1px solid #263b56;border-radius:13px;padding:20px}
+.card small{color:#9aabc2}
+.value{font-size:30px;font-weight:bold;margin:15px 0;color:#45d6c5}
+.unit{font-size:14px;color:#a9b8ca}
+.section{margin:30px 0 15px;font-size:19px;color:#45d6c5}
+.safe{color:#45d6a0}
+.demo{color:#ffca70}
+.chart{background:#142238;padding:20px;border-radius:13px;margin-top:20px;height:310px}
+footer{padding:25px;text-align:center;color:#71839c}
+@media(max-width:600px){.container{padding:14px}header{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<h1>WATER QUALITY MONITORING PLANT</h1>
+<p>Industrial Water Analysis and Monitoring System</p>
+</header>
+
+<div class="container">
+<div class="status">
+<div class="pill">Plant: <b class="safe">ACTIVE (DEMO)</b></div>
+<div class="pill">Device: <b class="demo">NOT CONNECTED</b></div>
+<div class="pill">Data: <b class="demo">SIMULATION</b></div>
+</div>
+
+<h2 class="section">Water Quality Parameters</h2>
+<div class="grid">
+<div class="card"><small>pH Level</small><div class="value">7.0</div><span class="unit">pH</span></div>
+<div class="card"><small>TDS</small><div class="value">250</div><span class="unit">ppm</span></div>
+<div class="card"><small>Electrical Conductivity</small><div class="value">500</div><span class="unit">µS/cm</span></div>
+<div class="card"><small>Turbidity</small><div class="value">2.5</div><span class="unit">NTU</span></div>
+<div class="card"><small>ORP</small><div class="value">220</div><span class="unit">mV</span></div>
+<div class="card"><small>Chlorine</small><div class="value">--</div><span class="unit">ppm · Sensor not connected</span></div>
+</div>
+
+<h2 class="section">Equipment Monitoring</h2>
+<div class="grid">
+<div class="card"><small>Ultrasonic Distance</small><div class="value">--</div><span class="unit">cm · Awaiting sensor</span></div>
+<div class="card"><small>MQ-2 Gas Status</small><div class="value safe">SAFE*</div><span class="unit">Demo status only</span></div>
+<div class="card"><small>Plant Alarm</small><div class="value safe">NORMAL*</div><span class="unit">Demo status only</span></div>
+</div>
+
+<h2 class="section">Sensor Trend</h2>
+<div class="chart">
+<canvas id="trend"></canvas>
+</div>
+</div>
+<footer>Water Quality Plant Dashboard | Live sensor integration pending</footer>
+
+<script>
+new Chart(document.getElementById('trend'),{
+ type:'line',
+ data:{
+  labels:['09:00','09:10','09:20','09:30','09:40','09:50'],
+  datasets:[{
+   label:'Demo pH Trend',
+   data:[6.8,7.0,7.1,6.9,7.2,7.0],
+   borderColor:'#45d6c5',
+   tension:0.35
+  }]
+ },
+ options:{
+  maintainAspectRatio:false,
+  responsive:true,
+  plugins:{legend:{labels:{color:'#e5edf8'}}},
+  scales:{
+   x:{ticks:{color:'#a9b8ca'},grid:{color:'#263750'}},
+   y:{ticks:{color:'#a9b8ca'},grid:{color:'#263750'}}
+  }
+ }
+});
+</script>
+</body>
+</html>
