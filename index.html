@@ -5,151 +5,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Industrial Water Quality Analyser</title>
 <style>
-:root{--bg:#071522;--panel:#102638;--panel2:#143249;--line:#24465d;--text:#eaf5fb;--muted:#9db6c7;--cyan:#37c8e8;--green:#36d399;--red:#ff6577;--amber:#ffc857}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#06121d,#0a2031 55%,#071522);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#081a29}
+:root{--bg:#0b1428;--panel:#132239;--line:#344862;--text:#eef5ff;--muted:#9aadc4;--cyan:#55c9f3;--teal:#28d0b5;--green:#35d69a;--red:#ff6577;--amber:#f3c95c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#081326,#101d33 55%,#0a1427);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 28px;border-bottom:1px solid #2a3b55;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#0a1629}
 h1{font-size:clamp(20px,3vw,29px);margin:0 0 6px;letter-spacing:.3px}.sub{color:var(--muted);font-size:13px}
-.head-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#102b3e;padding:9px 13px;border-radius:20px;font-size:12px;color:var(--muted)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:7px}
-main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}
-.section-title{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:#b7d4e5;margin:0 0 12px}
-.metrics{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:12px}
-.card{background:linear-gradient(145deg,var(--panel),#0d2232);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 8px 22px #0002}
-.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{font-size:18px}
-.value{font-size:27px;font-weight:700;margin:13px 0 4px}.unit{font-size:12px;color:var(--muted)}.demo{font-size:10px;color:var(--amber);border:1px solid #725a2b;padding:3px 6px;border-radius:10px}
-.process{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:14px;align-items:stretch}
-.tank-card{min-height:330px}.tank-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.tank-heading h3{margin:0;font-size:16px}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:12px}
-.tank-wrap{height:220px;display:flex;justify-content:center;align-items:center;position:relative}
-.tank{height:200px;width:150px;border:4px solid #8aa8bb;border-top:7px solid #8aa8bb;border-radius:12px 12px 23px 23px;position:relative;overflow:hidden;background:linear-gradient(90deg,#ffffff10,#ffffff03);box-shadow:inset 0 0 15px #0005}
-.water{position:absolute;bottom:0;left:0;width:100%;height:58%;background:linear-gradient(180deg,#36b9e8,#0875b7);transition:height 1.2s ease,background 1.4s ease}
-.water:before{content:"";position:absolute;top:-5px;left:-10%;width:120%;height:10px;border-radius:50%;background:#9ceaff88;animation:wave 4s ease-in-out infinite}
-@keyframes wave{0%,100%{transform:translateX(-4px)}50%{transform:translateX(5px)}}
-.tank-scale{position:absolute;right:calc(50% - 100px);height:190px;top:15px;display:flex;flex-direction:column;justify-content:space-between;color:#8daabb;font-size:10px}
-.tank-level{font-size:22px;font-weight:bold;text-align:center;margin-top:3px}.tank-caption{text-align:center;color:var(--muted);font-size:11px;margin-top:4px}
-.center-process{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px}
-.pipe{width:100%;height:8px;background:#46657a;border-radius:10px;position:relative;overflow:hidden}
-.pipe:after{content:"";position:absolute;left:-40%;top:0;width:35%;height:100%;background:#54d7ef;opacity:0}
-.flowing .pipe:after{opacity:1;animation:flow 2.8s linear infinite}
-@keyframes flow{to{left:110%}}
-.pump{width:78px;height:78px;border-radius:50%;border:3px solid #6b91a8;background:#163d55;display:grid;place-items:center;font-size:28px;box-shadow:0 0 0 7px #173348}
-.pump.on{border-color:var(--green);box-shadow:0 0 0 7px #173348,0 0 22px #36d39955}
-.pump-label{font-size:12px;font-weight:bold}.chlorine{width:72px;height:100px;border:2px solid #9bb2c1;border-radius:15px 15px 10px 10px;background:linear-gradient(90deg,#8aa2b2,#d4e1e8,#7c96a8);position:relative;display:flex;align-items:center;justify-content:center;color:#132838;font-size:10px;font-weight:bold;text-align:center;padding:5px}
-.chlorine:before{content:"";position:absolute;top:-12px;width:22px;height:13px;border:2px solid #9bb2c1;border-bottom:0;border-radius:5px 5px 0 0}
-.gas-line{width:5px;height:30px;background:#a9c2d0;border-radius:5px}.gas-label{font-size:11px;color:var(--muted);text-align:center}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-button{border:0;border-radius:9px;padding:11px 20px;font-weight:bold;cursor:pointer;font-size:13px}
-#motorBtn{background:var(--green);color:#06251b}#resetBtn{background:#29485c;color:var(--text)}
-.status-grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:12px}
-.status-card{display:flex;align-items:center;gap:12px}.status-icon{width:38px;height:38px;border-radius:11px;background:#183b50;display:grid;place-items:center;font-size:19px}.status-name{font-size:12px;color:var(--muted)}.status-value{font-size:14px;font-weight:bold;margin-top:4px}
-.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
-.footer{color:#7894a7;text-align:center;font-size:11px;padding:8px}
+.head-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{border:1px solid #334861;background:#14263e;padding:9px 13px;border-radius:20px;font-size:12px;color:#b3c3d6}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:7px}
+main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-title{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:#c3d7e9;margin:0 0 12px}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:12px}.card{background:linear-gradient(145deg,#14263e,#102137);border:1px solid #30465f;border-radius:14px;padding:16px;box-shadow:0 8px 22px #0002}
+.metric-top{display:flex;justify-content:space-between;align-items:center;color:#b2c4d8;font-size:12px}.metric-icon{font-size:18px}.value{font-size:27px;font-weight:700;margin:13px 0 4px}.unit{font-size:12px;color:#a9bbce}.demo{font-size:10px;color:var(--amber);border:1px solid #725f36;padding:3px 6px;border-radius:10px}
+.diagram-card{background:linear-gradient(145deg,#121f35,#101b30);border:1px solid #30445f;border-radius:14px;padding:10px 12px;overflow:hidden}
+.diagram{width:100%;height:auto;display:block}
+.svg-label{font-family:Arial,sans-serif;fill:#eef5ff;font-weight:700}.svg-small{font-family:Arial,sans-serif;fill:#a8bad0}.tank-outline{fill:#1c2b43;stroke:#b6c7d8;stroke-width:3}
+.status-grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:12px}.status-card{display:flex;align-items:center;gap:12px}.status-icon{width:38px;height:38px;border-radius:11px;background:#1b3853;display:grid;place-items:center;font-size:19px}.status-name{font-size:12px;color:#a9bbce}.status-value{font-size:14px;font-weight:bold;margin-top:4px}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}button{border:0;border-radius:9px;padding:11px 20px;font-weight:bold;cursor:pointer;font-size:13px}#motorBtn{background:var(--green);color:#06251b}#resetBtn{background:#29445e;color:var(--text)}
+.footer{color:#8098b2;text-align:center;font-size:11px;padding:8px}
+.pipe-base{fill:none;stroke:#607a98;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.pipe-flow{fill:none;stroke:#58c9f3;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 17;opacity:.25}
+.flow-on .pipe-flow{opacity:1;animation:dash 2.8s linear infinite}
+.pipe-after{fill:none;stroke:#38d2ba;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 17;opacity:.22}
+.flow-on .pipe-after{opacity:1;animation:dash 2.8s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-84}}
+.water-level{transition:y 1.1s ease,height 1.1s ease}
+.water-wave{fill:none;stroke:#b8f1ff;stroke-width:2.5;opacity:.9}
+#rawWave{animation:waveMove 4s ease-in-out infinite}#treatedWave{animation:waveMove 4.6s ease-in-out infinite}
+@keyframes waveMove{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+#rawShimmer,#treatedShimmer{opacity:0}
+.flow-on #rawShimmer,.flow-on #treatedShimmer{opacity:.45;animation:shimmer 3.8s linear infinite}
+@keyframes shimmer{from{transform:translateX(-45px)}to{transform:translateX(45px)}}
+#motorRotor{transform-origin:371px 213px;transition:filter .3s}
+.flow-on #motorRotor{animation:rotate 2.6s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
 @media(max-width:1050px){.metrics{grid-template-columns:repeat(3,1fr)}.status-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){main{padding:13px}.metrics{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:1fr}.center-process{padding:10px 20px}.pipe{width:65%;height:7px;transform:rotate(90deg);margin:14px 0}.tank-card{min-height:300px}.status-grid{grid-template-columns:repeat(2,1fr)}header{padding:18px}}
-
-/* Continuous animated transfer line between both tanks */
-.process{grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:14px}
-.tank-card{position:relative;overflow:visible}
-.tank-card:first-child:after,.tank-card:last-child:before{
- content:"";position:absolute;top:51%;width:calc(7px + 14px);height:8px;
- background:#46657a;z-index:2;border-radius:8px
-}
-.tank-card:first-child:after{right:-21px}
-.tank-card:last-child:before{left:-21px}
-.center-process{position:relative;z-index:3}
-.center-process .pipe{height:9px;background:#36576d;border:1px solid #55758a}
-.center-process .pipe:after{
- content:"";position:absolute;top:0;left:-35%;height:100%;width:30%;
- background:linear-gradient(90deg,transparent,#65dfff,transparent);
- opacity:0
-}
-.flowing .center-process .pipe:after{opacity:1;animation:flow 2.3s linear infinite}
-.flowing .tank-card:first-child:after,.flowing .tank-card:last-child:before{
- background:linear-gradient(90deg,#39bde9,#35d6b1);
- box-shadow:0 0 10px #42d9e7aa
-}
-.flowing .tank-card:first-child:after:before,.flowing .tank-card:last-child:before:before{content:""}
-/* Animated water surface and treated-water colour */
-#rawWater{background:linear-gradient(180deg,#51c9f2,#0875b7)}
-#treatedWater{background:linear-gradient(180deg,#45e0bd,#078c83)!important}
-.flowing #rawWater:after,.flowing #treatedWater:after{
- content:"";position:absolute;inset:0;
- background:repeating-linear-gradient(110deg,transparent 0 22px,#ffffff18 23px 27px,transparent 28px 48px);
- animation:waterShimmer 3.8s linear infinite
-}
-@keyframes waterShimmer{from{transform:translateX(-35px)}to{transform:translateX(35px)}}
-.flow-caption{font-size:10px;color:#9db6c7;text-align:center;letter-spacing:.4px}
-@media(max-width:700px){
- .process{grid-template-columns:1fr}
- .tank-card:first-child:after,.tank-card:last-child:before{display:none}
-}
-
+@media(max-width:650px){main{padding:13px}.metrics{grid-template-columns:repeat(2,1fr)}.status-grid{grid-template-columns:repeat(2,1fr)}header{padding:18px}.diagram-card{padding:4px}.diagram{min-width:720px}.diagram-wrap{overflow-x:auto}}
 </style>
 </head>
 <body>
 <header>
- <div><h1>INDUSTRIAL WATER QUALITY ANALYSER</h1><div class="sub">Water Treatment Plant • Monitoring & Process Dashboard</div></div>
+ <div><h1>INDUSTRIAL WATER QUALITY ANALYSER</h1><div class="sub">Water Treatment Plant • Monitoring &amp; Process Dashboard</div></div>
  <div class="head-right"><div class="pill"><span class="dot"></span>DEVICE: NOT CONNECTED</div><div class="pill">MODE: DASHBOARD PREVIEW</div></div>
 </header>
 <main>
- <section>
-  <h2 class="section-title">Water Quality Parameters</h2>
-  <div class="metrics">
-   <div class="card"><div class="metric-top"><span>pH LEVEL</span><span class="metric-icon">🧪</span></div><div class="value">7.2</div><div class="unit">pH <span class="demo">DEMO</span></div></div>
-   <div class="card"><div class="metric-top"><span>TDS</span><span class="metric-icon">💧</span></div><div class="value">250</div><div class="unit">ppm <span class="demo">DEMO</span></div></div>
-   <div class="card"><div class="metric-top"><span>ELECTRICAL CONDUCTIVITY</span><span class="metric-icon">⚡</span></div><div class="value">500</div><div class="unit">µS/cm <span class="demo">DEMO</span></div></div>
-   <div class="card"><div class="metric-top"><span>ORP</span><span class="metric-icon">◉</span></div><div class="value">650</div><div class="unit">mV <span class="demo">DEMO</span></div></div>
-   <div class="card"><div class="metric-top"><span>TURBIDITY</span><span class="metric-icon">〰</span></div><div class="value">2.5</div><div class="unit">NTU <span class="demo">DEMO</span></div></div>
-   <div class="card"><div class="metric-top"><span>MQ-2 GAS SENSOR</span><span class="metric-icon">☁</span></div><div class="value">120</div><div class="unit">Raw value <span class="demo">DEMO</span></div></div>
-  </div>
- </section>
- <section>
-  <h2 class="section-title">Water Treatment Process</h2>
-  <div class="process" id="process">
-   <div class="card tank-card">
-    <div class="tank-heading"><h3>Raw Water Tank</h3><span class="tag">TANK 01</span></div>
-    <div class="tank-wrap"><div class="tank"><div class="water" id="rawWater"></div></div><div class="tank-scale"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div></div>
-    <div class="tank-level" id="rawLevel">65%</div><div class="tank-caption">Ultrasonic level • Preview value</div>
-   </div>
-   <div class="center-process">
-    <div class="chlorine">CHLORINE<br>GAS</div><div class="gas-line"></div><div class="gas-label">Chlorine addition<br><span style="color:#55d6c1">BLUE → TEAL</span></div>
-    <div class="flow-caption">RAW WATER FLOW</div><div class="pipe"></div><div class="pump" id="pump">⚙</div><div class="pump-label" id="pumpLabel">MOTOR OFF</div><div class="pipe"></div><div class="flow-caption">TREATED WATER FLOW</div>
-   </div>
-   <div class="card tank-card">
-    <div class="tank-heading"><h3>Treated Water Tank</h3><span class="tag">TANK 02</span></div>
-    <div class="tank-wrap"><div class="tank"><div class="water" id="treatedWater" style="height:35%;background:linear-gradient(180deg,#36d6b0,#078c83)"></div></div><div class="tank-scale"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div></div>
-    <div class="tank-level" id="treatedLevel">35%</div><div class="tank-caption">Process simulation level</div>
-   </div>
-  </div>
-  <div class="controls"><button id="motorBtn" onclick="toggleMotor()">START MOTOR</button><button id="resetBtn" onclick="resetProcess()">RESET LEVELS</button></div>
- </section>
- <section>
-  <h2 class="section-title">System Status</h2>
-  <div class="status-grid">
-   <div class="card status-card"><div class="status-icon">⚙</div><div><div class="status-name">Motor</div><div class="status-value red" id="motorStatus">OFF</div></div></div>
-   <div class="card status-card"><div class="status-icon">🔔</div><div><div class="status-name">Buzzer</div><div class="status-value green" id="buzzerStatus">OFF</div></div></div>
-   <div class="card status-card"><div class="status-icon">🔴</div><div><div class="status-name">Red LED</div><div class="status-value red" id="redStatus">OFF</div></div></div>
-   <div class="card status-card"><div class="status-icon">🟢</div><div><div class="status-name">Green LED</div><div class="status-value green" id="greenStatus">ON</div></div></div>
-   <div class="card status-card"><div class="status-icon">☁</div><div><div class="status-name">MQ-2 Status</div><div class="status-value green">SAFE • DEMO</div></div></div>
-  </div>
- </section>
- <div class="footer">Preview dashboard • Sensor values marked DEMO are fixed sample values, not live measurements.</div>
+<section><h2 class="section-title">Water Quality Parameters</h2><div class="metrics">
+ <div class="card"><div class="metric-top"><span>pH LEVEL</span><span>🧪</span></div><div class="value">7.2</div><div class="unit">pH <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>TDS</span><span>💧</span></div><div class="value">250</div><div class="unit">ppm <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>ELECTRICAL CONDUCTIVITY</span><span>⚡</span></div><div class="value">500</div><div class="unit">µS/cm <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>ORP</span><span>◉</span></div><div class="value">650</div><div class="unit">mV <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>TURBIDITY</span><span>〰</span></div><div class="value">2.5</div><div class="unit">NTU <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>MQ-2 GAS SENSOR</span><span>☁</span></div><div class="value">120</div><div class="unit">Raw value <span class="demo">DEMO</span></div></div>
+</div></section>
+<section>
+<h2 class="section-title">Water Treatment Process</h2>
+<div class="diagram-card"><div class="diagram-wrap">
+<svg class="diagram" id="plantDiagram" viewBox="0 0 1000 430" role="img" aria-label="Raw water tank flows through motor pump and chlorine dosing point into treated water tank">
+<defs>
+ <linearGradient id="rawFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ec7f1"/><stop offset="1" stop-color="#326bb4"/></linearGradient>
+ <linearGradient id="treatedFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40dfc1"/><stop offset="1" stop-color="#078f83"/></linearGradient>
+ <linearGradient id="cylinder" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#657b94"/><stop offset=".5" stop-color="#e0edf5"/><stop offset="1" stop-color="#71869d"/></linearGradient>
+ <clipPath id="rawClip"><rect x="28" y="68" width="190" height="315" rx="17"/></clipPath>
+ <clipPath id="treatedClip"><rect x="782" y="68" width="190" height="315" rx="17"/></clipPath>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<text x="33" y="38" class="svg-label" font-size="15">RAW WATER TANK</text>
+<text x="787" y="38" class="svg-label" font-size="15">TREATED WATER TANK</text>
+<!-- Tanks -->
+<rect class="tank-outline" x="28" y="68" width="190" height="315" rx="18"/>
+<g clip-path="url(#rawClip)">
+ <rect id="rawWater" class="water-level" x="33" y="175" width="180" height="203" fill="url(#rawFill)"/>
+ <path id="rawWave" class="water-wave" d="M34 197 Q65 188 96 197 T158 197 T214 197"/>
+ <rect id="rawShimmer" x="30" y="180" width="190" height="200" fill="url(#rawFill)" opacity=".3"/>
+</g>
+<rect x="782" y="68" width="190" height="315" rx="18" fill="#1c2b43" stroke="#b6c7d8" stroke-width="3"/>
+<g clip-path="url(#treatedClip)">
+ <rect id="treatedWater" class="water-level" x="787" y="280" width="180" height="98" fill="url(#treatedFill)"/>
+ <path id="treatedWave" class="water-wave" d="M788 253 Q818 244 848 253 T908 253 T968 253"/>
+ <rect id="treatedShimmer" x="785" y="265" width="190" height="115" fill="url(#treatedFill)" opacity=".3"/>
+</g>
+<!-- Water labels inside tanks -->
+<text x="123" y="267" class="svg-label" font-size="12" text-anchor="middle">RAW WATER</text>
+<text x="877" y="333" class="svg-label" font-size="12" text-anchor="middle">TREATED WATER</text>
+<text id="treatedPct" x="877" y="354" class="svg-label" font-size="10" text-anchor="middle">37%</text>
+<!-- Pipe route -->
+<path class="pipe-base" d="M218 280 H290 V210 H735 H782"/>
+<path class="pipe-flow" d="M218 280 H290 V210 H515"/>
+<path class="pipe-after" d="M515 210 H782"/>
+<!-- Pump -->
+<text x="278" y="154" class="svg-label" font-size="14">MOTOR / PUMP</text>
+<g id="motorRotor">
+ <circle cx="405" cy="213" r="46" fill="#182a43" stroke="#8da6c0" stroke-width="4"/>
+ <circle cx="405" cy="213" r="36" fill="#243c59" stroke="#4c6684" stroke-width="2"/>
+ <path d="M399 188 L423 219 L391 230 Z" fill="#51c5f0" stroke="#8fe2ff" stroke-width="1"/>
+</g>
+<rect x="373" y="264" width="64" height="11" rx="4" fill="#8b9caf" stroke="#c3d0dc"/>
+<!-- Chlorine cylinder and dosing -->
+<rect x="585" y="75" width="52" height="125" rx="25" fill="url(#cylinder)" stroke="#aabed0" stroke-width="2"/>
+<rect x="603" y="58" width="16" height="22" rx="4" fill="#b9c9d8" stroke="#d9e5ed"/>
+<rect x="594" y="125" width="34" height="26" rx="4" fill="#e6f0f7"/>
+<text x="611" y="142" text-anchor="middle" fill="#263b52" font-size="12" font-weight="bold">Cl₂</text>
+<text x="654" y="78" class="svg-label" font-size="13">CHLORINE</text>
+<text x="654" y="95" class="svg-small" font-size="9">Chlorine is added to flowing water</text>
+<path d="M611 200 V210 H655 V237" fill="none" stroke="#e7d96a" stroke-width="3" stroke-dasharray="5 5"/>
+<circle cx="655" cy="210" r="9" fill="#e8dc69" stroke="#fff2a5" stroke-width="2" filter="url(#glow)"/>
+<text x="655" y="247" text-anchor="middle" class="svg-small" font-size="9">CHLORINE MIXING POINT</text>
+<text x="655" y="269" text-anchor="middle" class="svg-small" font-size="9">Blue water changes to teal after dosing</text>
+<!-- Explanatory labels -->
+<text x="28" y="416" class="svg-small" font-size="10">Water level reduces slowly while motor is ON</text>
+<text x="782" y="416" class="svg-small" font-size="10">Treated water level rises slowly</text>
+</svg></div></div>
+<div class="controls"><button id="motorBtn" onclick="toggleMotor()">START MOTOR</button><button id="resetBtn" onclick="resetProcess()">RESET LEVELS</button></div>
+</section>
+<section><h2 class="section-title">System Status</h2><div class="status-grid">
+ <div class="card status-card"><div class="status-icon">⚙</div><div><div class="status-name">Motor</div><div class="status-value red" id="motorStatus">OFF</div></div></div>
+ <div class="card status-card"><div class="status-icon">🔔</div><div><div class="status-name">Buzzer</div><div class="status-value green">OFF</div></div></div>
+ <div class="card status-card"><div class="status-icon">🔴</div><div><div class="status-name">Red LED</div><div class="status-value red">OFF</div></div></div>
+ <div class="card status-card"><div class="status-icon">🟢</div><div><div class="status-name">Green LED</div><div class="status-value green">ON</div></div></div>
+ <div class="card status-card"><div class="status-icon">☁</div><div><div class="status-name">MQ-2 Status</div><div class="status-value green">SAFE • DEMO</div></div></div>
+</div></section>
+<div class="footer">Preview dashboard • Sensor values marked DEMO are fixed sample values, not live measurements.</div>
 </main>
 <script>
-let motorOn=false, raw=65, treated=35, timer=null;
+let motorOn=false,rawLevel=66,treatedLevel=37,timer=null;
+function updateTank(elId,waveId,level,top,bottom){
+ const rect=document.getElementById(elId), y=bottom-(bottom-top)*level/100, h=bottom-y;
+ rect.setAttribute('y',y);rect.setAttribute('height',h);
+ document.getElementById(waveId).setAttribute('d',`M${elId==='rawWater'?34:788} ${y+3} Q${elId==='rawWater'?65:818} ${y-6} ${elId==='rawWater'?96:848} ${y+3} T${elId==='rawWater'?158:908} ${y+3} T${elId==='rawWater'?214:968} ${y+3}`);
+}
 function render(){
- document.getElementById('rawWater').style.height=raw+'%';
- document.getElementById('treatedWater').style.height=treated+'%';
- document.getElementById('rawLevel').textContent=Math.round(raw)+'%';
- document.getElementById('treatedLevel').textContent=Math.round(treated)+'%';
- document.getElementById('pump').classList.toggle('on',motorOn);
- document.getElementById('process').classList.toggle('flowing',motorOn);
- document.getElementById('pumpLabel').textContent=motorOn?'MOTOR ON':'MOTOR OFF';
+ updateTank('rawWater','rawWave',rawLevel,70,378);
+ updateTank('treatedWater','treatedWave',treatedLevel,70,378);
+ document.getElementById('treatedPct').textContent=Math.round(treatedLevel)+'%';
+ document.getElementById('plantDiagram').classList.toggle('flow-on',motorOn);
  document.getElementById('motorBtn').textContent=motorOn?'STOP MOTOR':'START MOTOR';
  document.getElementById('motorStatus').textContent=motorOn?'ON':'OFF';
  document.getElementById('motorStatus').className='status-value '+(motorOn?'green':'red');
 }
-function toggleMotor(){motorOn=!motorOn;render();if(motorOn){timer=setInterval(()=>{if(raw>5&&treated<100){raw=Math.max(5,raw-.28);treated=Math.min(100,treated+.28);render()}else{motorOn=false;clearInterval(timer);render()}},1200)}else{clearInterval(timer)}}
-function resetProcess(){motorOn=false;clearInterval(timer);raw=65;treated=35;render()}
+function toggleMotor(){
+ motorOn=!motorOn;clearInterval(timer);render();
+ if(motorOn){timer=setInterval(()=>{
+   if(rawLevel>5&&treatedLevel<100){rawLevel=Math.max(5,rawLevel-.25);treatedLevel=Math.min(100,treatedLevel+.25);render()}
+   else{motorOn=false;clearInterval(timer);render()}
+ },1100)}
+}
+function resetProcess(){motorOn=false;clearInterval(timer);rawLevel=66;treatedLevel=37;render()}
 render();
 </script>
 </body>
