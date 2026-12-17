@@ -36,35 +36,42 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
   transform-origin:405px 213px;
   transition:filter .3s ease;
 }
- /* Chlorine dosing animation */
-.chlorine-drop{
-  opacity:0;
-  fill:#f4df65;
-  filter:url(#glow);
+
+
+
+  /* CHLORINE GAS FLOW ANIMATION */
+.chlorine-gas-line {
+  fill: none;
+  stroke: #f5df69;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  opacity: 0.3;
 }
 
-.flow-on .chlorine-drop{
-  animation:chlorineDose 1.8s ease-in infinite;
+.flow-on .chlorine-gas-line {
+  opacity: 1;
+  animation: chlorineGasFlow 0.8s linear infinite;
+  filter: url(#glow);
 }
 
-.flow-on .drop-two{animation-delay:.6s}
-.flow-on .drop-three{animation-delay:1.2s}
-
-@keyframes chlorineDose{
-  0%{
-    opacity:0;
-    transform:translate(0,0) scale(.5);
-  }
-  25%{opacity:1}
-  75%{
-    opacity:1;
-    transform:translate(42px,17px) scale(1);
-  }
-  100%{
-    opacity:0;
-    transform:translate(42px,17px) scale(.3);
+@keyframes chlorineGasFlow {
+  to {
+    stroke-dashoffset: -24;
   }
 }
+
+/* Mixing point glow */
+.dosing-point {
+  transition: filter 0.3s ease;
+}
+
+.flow-on .dosing-point {
+  filter: url(#glow);
+}
+
+
+  
 
 /* Blue water changes to teal after chlorine dosing */
 .post-dose-drop{
@@ -186,12 +193,19 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 
 
 
-  <!-- CHLORINE DIRECT DOSING -->
-<path d="M611 200 V210"
-      fill="none"
-      stroke="#e7d96a"
-      stroke-width="3"
-      stroke-dasharray="4 4"/>
+ <!-- CHLORINE GAS PIPE -->
+<path class="chlorine-gas-line"
+      d="M611 200 V210"/>
+
+<!-- CHLORINE MIXING POINT -->
+<circle class="dosing-point"
+        cx="611" cy="210" r="9"
+        fill="#e8dc69"
+        stroke="#fff2a5"
+        stroke-width="2"/>
+
+
+  
 
 <!-- DOSING POINT -->
 <circle cx="611" cy="210" r="9"
