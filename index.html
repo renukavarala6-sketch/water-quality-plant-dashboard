@@ -1,92 +1,143 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Water Quality Plant Dashboard</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>Industrial Water Treatment Plant | SCADA</title>
 <style>
+:root{--bg:#081321;--panel:#101f31;--panel2:#14283d;--line:#29425c;--text:#e8f1fb;--muted:#91a6bc;--cyan:#38bdf8;--green:#20d68a;--yellow:#f5c451;--red:#fb6262}
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#e5edf8;font-family:Arial,sans-serif}
-header{padding:22px 30px;background:#111d30;border-bottom:1px solid #263750}
-header h1{margin:0;color:#45d6c5;font-size:25px}
-header p{color:#9aabc2;margin:8px 0 0}
-.container{padding:25px;max-width:1400px;margin:auto}
-.status{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.pill{background:#17263b;padding:12px 18px;border-radius:9px;color:#c6d5e8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:#142238;border:1px solid #263b56;border-radius:13px;padding:20px}
-.card small{color:#9aabc2}
-.value{font-size:30px;font-weight:bold;margin:15px 0;color:#45d6c5}
-.unit{font-size:14px;color:#a9b8ca}
-.section{margin:30px 0 15px;font-size:19px;color:#45d6c5}
-.safe{color:#45d6a0}
-.demo{color:#ffca70}
-.chart{background:#142238;padding:20px;border-radius:13px;margin-top:20px;height:310px}
-footer{padding:25px;text-align:center;color:#71839c}
-@media(max-width:600px){.container{padding:14px}header{padding:18px}}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#142a40 0,#081321 58%);color:var(--text);font:14px/1.4 Arial,Helvetica,sans-serif}
+header{height:68px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263b51;background:#0b1929}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:10px;background:#123b50;display:grid;place-items:center;color:#54d4f5;font-size:22px}
+h1{font-size:19px;letter-spacing:1.2px;margin:0;color:#dff7ff}header p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.4px}
+.header-right{display:flex;gap:10px;align-items:center}.status-pill{border:1px solid #36506a;background:#122438;border-radius:20px;padding:7px 12px;font-size:11px;color:#c7d7e8}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px}
+main{max-width:1800px;margin:auto;padding:14px 18px 24px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#8ea9c1}.demo-tag{font-size:10px;color:#ffd77b;border:1px solid #755b2b;background:#392e17;padding:5px 9px;border-radius:5px}
+.metrics{display:grid;grid-template-columns:repeat(8,minmax(110px,1fr));gap:9px;margin-bottom:12px}
+.metric{background:linear-gradient(145deg,#14283c,#0e1c2c);border:1px solid #263f58;border-radius:9px;padding:10px 12px;min-height:76px;box-shadow:0 5px 16px #0002}
+.metric label{display:block;color:#91a9c0;font-size:10px;letter-spacing:.8px;text-transform:uppercase}.metric strong{display:block;font-size:21px;margin-top:7px;color:#eaf8ff;font-weight:600}.metric small{font-size:10px;color:#7992a9}
+.plant-panel{border:1px solid #29435d;border-radius:12px;background:linear-gradient(180deg,#0e1d2d,#0a1725);overflow:hidden;box-shadow:0 12px 30px #0004}
+.panel-head{height:43px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263d55;background:#102237}
+.panel-head b{font-size:12px;letter-spacing:1px}.panel-head span{font-size:10px;color:#91a8bd}
+.diagram-wrap{width:100%;overflow-x:auto}
+svg{display:block;width:100%;min-width:920px;height:auto;max-height:650px}
+.pipe{fill:none;stroke:#6c8295;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.water{fill:none;stroke:#39bdf8;stroke-width:6;stroke-linecap:round;stroke-dasharray:15 17;animation:flow 1.4s linear infinite}
+.gaspipe{fill:none;stroke:#e9c35e;stroke-width:7;stroke-dasharray:8 7;stroke-linecap:round}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.equip{fill:#253b50;stroke:#90a8bd;stroke-width:2}.equip2{fill:#344e63;stroke:#a4b7c8;stroke-width:2}
+.label{fill:#dce9f5;font-size:14px;font-weight:600}.sub{fill:#8fa8bf;font-size:10px}.tag{fill:#091725;stroke:#6c879e;stroke-width:1.2}.tagtext{fill:#d9f3ff;font-size:12px;font-weight:bold}.sensor{fill:#102d42;stroke:#35b9e8;stroke-width:1.4}.sensorText{fill:#9de8ff;font-size:10px;font-weight:bold}
+.tank{fill:#132b3c;stroke:#91a8ba;stroke-width:3}.waterfill{fill:#168fc0;opacity:.65}.waterfill2{fill:#16b99a;opacity:.72}.machine{fill:#29465b;stroke:#9ab0c2;stroke-width:2}
+.legend{display:flex;gap:20px;flex-wrap:wrap;padding:10px 15px;border-top:1px solid #263d55;color:#93a9be;font-size:10px}.key{display:inline-flex;align-items:center;gap:6px}.swatch{width:19px;height:4px;border-radius:3px;background:#39bdf8}.swatch.gas{background:#e9c35e}.swatch.equip{height:10px;width:10px;background:#344e63;border:1px solid #a4b7c8}
+.bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:11px}.info{background:#101f31;border:1px solid #263f58;border-radius:9px;padding:12px 14px}.info h3{margin:0 0 9px;font-size:11px;letter-spacing:1px;color:#b9d7eb}.sensor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.sensorbox{background:#0b1928;border:1px solid #263c52;border-radius:6px;padding:8px}.sensorbox b{display:block;font-size:15px;color:#e5f5ff}.sensorbox span{font-size:9px;color:#829bb2}.warning{font-size:11px;line-height:1.5;color:#f4d28a;background:#302817;border:1px solid #68532b;border-radius:6px;padding:9px}
+footer{text-align:center;color:#607b94;font-size:10px;padding:13px}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(4,1fr)}.bottom{grid-template-columns:1fr}}
+@media(max-width:620px){header{padding:10px 12px}.header-right .status-pill:nth-child(2){display:none}h1{font-size:14px}main{padding:10px}.metrics{grid-template-columns:repeat(2,1fr)}.sensor-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<h1>WATER QUALITY MONITORING PLANT</h1>
-<p>Industrial Water Analysis and Monitoring System</p>
+ <div class="brand"><div class="logo">≋</div><div><h1>WATER TREATMENT PLANT</h1><p>INDUSTRIAL PROCESS MONITORING • SCADA VIEW</p></div></div>
+ <div class="header-right"><div class="status-pill"><i class="dot"></i>DEVICE OFFLINE</div><div class="status-pill">DATA: <b style="color:#ffd77b">NOT CONNECTED</b></div></div>
 </header>
-
-<div class="container">
-<div class="status">
-<div class="pill">Plant: <b class="safe">ACTIVE (DEMO)</b></div>
-<div class="pill">Device: <b class="demo">NOT CONNECTED</b></div>
-<div class="pill">Data: <b class="demo">SIMULATION</b></div>
-</div>
-
-<h2 class="section">Water Quality Parameters</h2>
-<div class="grid">
-<div class="card"><small>pH Level</small><div class="value">7.0</div><span class="unit">pH</span></div>
-<div class="card"><small>TDS</small><div class="value">250</div><span class="unit">ppm</span></div>
-<div class="card"><small>Electrical Conductivity</small><div class="value">500</div><span class="unit">µS/cm</span></div>
-<div class="card"><small>Turbidity</small><div class="value">2.5</div><span class="unit">NTU</span></div>
-<div class="card"><small>ORP</small><div class="value">220</div><span class="unit">mV</span></div>
-<div class="card"><small>Chlorine</small><div class="value">--</div><span class="unit">ppm · Sensor not connected</span></div>
-</div>
-
-<h2 class="section">Equipment Monitoring</h2>
-<div class="grid">
-<div class="card"><small>Ultrasonic Distance</small><div class="value">--</div><span class="unit">cm · Awaiting sensor</span></div>
-<div class="card"><small>MQ-2 Gas Status</small><div class="value safe">SAFE*</div><span class="unit">Demo status only</span></div>
-<div class="card"><small>Plant Alarm</small><div class="value safe">NORMAL*</div><span class="unit">Demo status only</span></div>
-</div>
-
-<h2 class="section">Sensor Trend</h2>
-<div class="chart">
-<canvas id="trend"></canvas>
-</div>
-</div>
-<footer>Water Quality Plant Dashboard | Live sensor integration pending</footer>
-
-<script>
-new Chart(document.getElementById('trend'),{
- type:'line',
- data:{
-  labels:['09:00','09:10','09:20','09:30','09:40','09:50'],
-  datasets:[{
-   label:'Demo pH Trend',
-   data:[6.8,7.0,7.1,6.9,7.2,7.0],
-   borderColor:'#45d6c5',
-   tension:0.35
-  }]
- },
- options:{
-  maintainAspectRatio:false,
-  responsive:true,
-  plugins:{legend:{labels:{color:'#e5edf8'}}},
-  scales:{
-   x:{ticks:{color:'#a9b8ca'},grid:{color:'#263750'}},
-   y:{ticks:{color:'#a9b8ca'},grid:{color:'#263750'}}
-  }
- }
-});
-</script>
+<main>
+ <div class="topline"><div class="eyebrow">PLANT OVERVIEW / PROCESS FLOW DIAGRAM</div><div class="demo-tag">LIVE DATA NOT CONNECTED · NO SIMULATED READINGS</div></div>
+ <section class="metrics">
+  <div class="metric"><label>pH</label><strong>--</strong><small>pH · Sensor pending</small></div>
+  <div class="metric"><label>TDS</label><strong>--</strong><small>ppm · Sensor pending</small></div>
+  <div class="metric"><label>EC</label><strong>--</strong><small>µS/cm · Sensor pending</small></div>
+  <div class="metric"><label>ORP</label><strong>--</strong><small>mV · Sensor pending</small></div>
+  <div class="metric"><label>Turbidity</label><strong>--</strong><small>NTU · Sensor pending</small></div>
+  <div class="metric"><label>Tank level</label><strong>--</strong><small>Ultrasonic · Not connected</small></div>
+  <div class="metric"><label>MQ-2</label><strong>--</strong><small>Raw reading pending</small></div>
+  <div class="metric"><label>Chlorine residual</label><strong>--</strong><small>ppm · Sensor not fitted</small></div>
+ </section>
+ <section class="plant-panel">
+  <div class="panel-head"><b>PROCESS FLOW DIAGRAM — RAW WATER TO TREATED WATER</b><span>SCHEMATIC VIEW · NOT TO SCALE</span></div>
+  <div class="diagram-wrap">
+  <svg viewBox="0 0 1500 650" role="img" aria-label="Industrial water treatment process schematic">
+   <defs>
+    <linearGradient id="tankwater" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#32c8ef"/><stop offset="1" stop-color="#0876ad"/></linearGradient>
+    <linearGradient id="cleanwater" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#42e6ce"/><stop offset="1" stop-color="#078c88"/></linearGradient>
+    <linearGradient id="steel" x1="0" x2="1"><stop stop-color="#344c60"/><stop offset=".5" stop-color="#8299aa"/><stop offset="1" stop-color="#263d50"/></linearGradient>
+   </defs>
+   <!-- raw sump -->
+   <text x="95" y="48" class="label">RAW WATER SUMP</text><text x="95" y="66" class="sub">Untreated water storage</text>
+   <path d="M65 135 Q65 115 85 115 H280 Q300 115 300 135 V450 Q300 475 280 475 H85 Q65 475 65 450Z" class="tank"/>
+   <path d="M69 260 H296 V450 Q296 471 276 471 H89 Q69 471 69 450Z" fill="url(#tankwater)"/>
+   <path d="M70 260 Q110 250 150 260 T230 260 T295 260" fill="none" stroke="#8beaff" stroke-width="3"/>
+   <text x="182" y="345" text-anchor="middle" fill="#e5fbff" font-size="17" font-weight="bold">RAW WATER</text>
+   <text x="182" y="367" text-anchor="middle" fill="#d2f5ff" font-size="11">LEVEL: -- %</text>
+   <rect x="235" y="155" width="48" height="28" rx="4" class="sensor"/><text x="259" y="173" text-anchor="middle" class="sensorText">US-01</text>
+   <!-- pipe sump to pump -->
+   <path d="M300 410 H390 V350 H455" class="pipe"/><path d="M300 410 H390 V350 H455" class="water"/>
+   <!-- pump -->
+   <text x="420" y="285" class="label">TRANSFER PUMP</text><text x="420" y="302" class="sub">P-101 · Status: --</text>
+   <circle cx="490" cy="350" r="42" class="machine"/><circle cx="490" cy="350" r="25" fill="#142b3d" stroke="#b3c5d3" stroke-width="2"/>
+   <path d="M480 332 L508 350 L480 368Z" fill="#53c7e9"/><rect x="452" y="392" width="76" height="12" rx="3" class="equip"/>
+   <path d="M532 350 H610 V250 H680" class="pipe"/><path d="M532 350 H610 V250 H680" class="water"/>
+   <!-- valve -->
+   <path d="M570 337 L590 350 L570 363Z M610 337 L590 350 L610 363Z" fill="#e5bd58" stroke="#f5d986" stroke-width="2"/><text x="590" y="390" text-anchor="middle" class="sub">V-101</text>
+   <!-- filter -->
+   <text x="675" y="80" class="label">PRESSURE SAND FILTER</text><text x="675" y="98" class="sub">F-101 · Filtration stage</text>
+   <rect x="690" y="125" width="125" height="250" rx="22" fill="url(#steel)" stroke="#b0c3d1" stroke-width="3"/>
+   <ellipse cx="752" cy="128" rx="62" ry="13" fill="#536e82" stroke="#c0d0dc" stroke-width="2"/>
+   <path d="M694 270 H811 V350 Q811 370 790 370 H715 Q694 370 694 350Z" fill="#a88958"/>
+   <path d="M694 270 H811 V295 H694Z" fill="#6c9a9c"/><path d="M694 295 H811 V320 H694Z" fill="#9ca9a2"/>
+   <rect x="735" y="108" width="34" height="18" rx="3" class="equip"/>
+   <path d="M680 250 H690 M815 250 H855 V350 H930" class="pipe"/><path d="M680 250 H690 M815 250 H855 V350 H930" class="water"/>
+   <circle cx="752" cy="105" r="19" class="equip"/><path d="M752 105 L762 94" stroke="#f4d06f" stroke-width="2"/><text x="780" y="111" class="sub">PG-101</text>
+   <!-- chlorine cylinder bank -->
+   <text x="905" y="65" class="label">CHLORINE GAS DOSING</text><text x="905" y="83" class="sub">Cylinder bank · Regulator · Rotameter · Ejector</text>
+   <g transform="translate(905 120)"><rect x="0" y="12" width="46" height="155" rx="20" fill="url(#steel)" stroke="#c0d0dc" stroke-width="2"/><rect x="17" y="0" width="12" height="18" class="equip"/><rect x="7" y="48" width="32" height="22" rx="4" fill="#d8dfe5"/><text x="23" y="62" text-anchor="middle" fill="#263b4d" font-size="9" font-weight="bold">Cl₂</text></g>
+   <g transform="translate(963 120)"><rect x="0" y="12" width="46" height="155" rx="20" fill="url(#steel)" stroke="#c0d0dc" stroke-width="2"/><rect x="17" y="0" width="12" height="18" class="equip"/><rect x="7" y="48" width="32" height="22" rx="4" fill="#d8dfe5"/><text x="23" y="62" text-anchor="middle" fill="#263b4d" font-size="9" font-weight="bold">Cl₂</text></g>
+   <text x="957" y="302" text-anchor="middle" class="sub">CYLINDER BANK</text>
+   <path d="M928 120 V105 H1045 V145" class="gaspipe"/>
+   <rect x="1022" y="145" width="48" height="55" rx="5" class="equip2"/><circle cx="1046" cy="157" r="10" fill="#102235" stroke="#d6e3eb"/><path d="M1046 157 L1051 151" stroke="#f6d36f" stroke-width="2"/><text x="1046" y="218" text-anchor="middle" class="sub">REGULATOR</text>
+   <path d="M1046 200 V245 H1120" class="gaspipe"/>
+   <rect x="1120" y="218" width="38" height="85" rx="5" class="equip2"/><rect x="1132" y="232" width="14" height="56" rx="6" fill="#d8e7ed"/><circle cx="1139" cy="266" r="5" fill="#f5c451"/><text x="1139" y="320" text-anchor="middle" class="sub">ROTAMETER</text>
+   <path d="M1158 260 H1215 V350" class="gaspipe"/>
+   <!-- ejector and mixing injection -->
+   <rect x="1190" y="335" width="90" height="34" rx="15" fill="url(#steel)" stroke="#b8c9d6" stroke-width="2"/><path d="M1200 352 H1270" stroke="#dceaf2" stroke-width="4"/><text x="1235" y="390" text-anchor="middle" class="sub">EJECTOR</text>
+   <path d="M930 350 H1190" class="pipe"/><path d="M930 350 H1190" class="water"/>
+   <path d="M1235 369 V435 H1320" class="pipe"/><path d="M1235 369 V435 H1320" class="water"/>
+   <path d="M1215 350 V335" class="gaspipe"/>
+   <!-- contact tank -->
+   <text x="1275" y="65" class="label">CHLORINE CONTACT TANK</text><text x="1275" y="83" class="sub">Mixing and contact stage</text>
+   <path d="M1305 140 Q1305 120 1325 120 H1450 Q1470 120 1470 140 V435 Q1470 455 1450 455 H1325 Q1305 455 1305 435Z" class="tank"/>
+   <path d="M1309 285 H1466 V435 Q1466 451 1450 451 H1325 Q1309 451 1309 435Z" fill="url(#tankwater)"/>
+   <path d="M1310 285 Q1350 275 1390 285 T1465 285" fill="none" stroke="#8beaff" stroke-width="3"/>
+   <path d="M1345 185 V265 M1390 185 V265 M1435 185 V265" stroke="#a6c2d2" stroke-width="8" stroke-linecap="round"/>
+   <text x="1387" y="350" text-anchor="middle" fill="#e8fbff" font-size="15" font-weight="bold">CONTACT</text>
+   <text x="1387" y="370" text-anchor="middle" fill="#d5f8ff" font-size="11">RESIDENCE TIME: --</text>
+   <!-- treated water outlet to tank -->
+   <path d="M1387 455 V510 H1185" class="pipe"/><path d="M1387 455 V510 H1185" class="water"/>
+   <!-- treated tank -->
+   <text x="1010" y="490" class="label">TREATED WATER STORAGE</text><text x="1010" y="508" class="sub">Final treated water</text>
+   <path d="M1005 540 Q1005 520 1025 520 H1165 Q1185 520 1185 540 V610 H1005Z" class="tank"/>
+   <path d="M1009 565 H1181 V608 H1009Z" fill="url(#cleanwater)"/>
+   <path d="M1010 565 Q1050 555 1090 565 T1180 565" fill="none" stroke="#a0fff0" stroke-width="3"/>
+   <text x="1095" y="590" text-anchor="middle" fill="#eafffb" font-size="13" font-weight="bold">TREATED WATER</text>
+   <!-- chlorine gas detector placeholder -->
+   <rect x="1075" y="95" width="95" height="34" rx="5" class="sensor"/><text x="1122" y="109" text-anchor="middle" class="sensorText">GAS DETECTOR</text><text x="1122" y="121" text-anchor="middle" fill="#a4c7d8" font-size="8">NOT INSTALLED</text>
+   <!-- instrumentation labels -->
+   <rect x="340" y="445" width="110" height="39" rx="5" class="sensor"/><text x="395" y="460" text-anchor="middle" class="sensorText">FLOW SENSOR</text><text x="395" y="474" text-anchor="middle" fill="#a4c7d8" font-size="9">NOT CONNECTED</text>
+   <rect x="690" y="410" width="126" height="40" rx="5" class="sensor"/><text x="753" y="425" text-anchor="middle" class="sensorText">FILTER PRESSURE</text><text x="753" y="439" text-anchor="middle" fill="#a4c7d8" font-size="9">READING: --</text>
+   <rect x="1295" y="475" width="126" height="34" rx="5" class="sensor"/><text x="1358" y="489" text-anchor="middle" class="sensorText">LEVEL SENSOR</text><text x="1358" y="501" text-anchor="middle" fill="#a4c7d8" font-size="8">READING: --</text>
+   <text x="65" y="550" class="sub">RAW WATER INLET</text><path d="M65 525 V475" stroke="#7e95a8" stroke-width="5"/>
+   <text x="1185" y="635" class="sub">PROCESS FLOW IS A SCHEMATIC ANIMATION ONLY — EQUIPMENT IS NOT PHYSICALLY CONTROLLED BY THIS PAGE</text>
+  </svg>
+  </div>
+  <div class="legend"><span class="key"><i class="swatch"></i> Water pipeline</span><span class="key"><i class="swatch gas"></i> Chlorine gas line</span><span class="key"><i class="swatch equip"></i> Equipment / instrument</span><span>Dashed movement = visual flow indication only</span></div>
+ </section>
+ <section class="bottom">
+  <div class="info"><h3>WATER QUALITY INSTRUMENTATION</h3><div class="sensor-grid">
+   <div class="sensorbox"><b>--</b><span>pH · NOT CONNECTED</span></div><div class="sensorbox"><b>--</b><span>TDS · NOT CONNECTED</span></div><div class="sensorbox"><b>--</b><span>EC · NOT CONNECTED</span></div><div class="sensorbox"><b>--</b><span>ORP · NOT CONNECTED</span></div><div class="sensorbox"><b>--</b><span>TURBIDITY · NOT CONNECTED</span></div>
+  </div></div>
+  <div class="info"><h3>SAFETY & DATA NOTES</h3><div class="warning"><b>Chlorine safety:</b> Chlorine gas is toxic. This page is a monitoring visualization only; it does not operate dosing equipment or replace certified gas detection, ventilation, interlocks, or site safety procedures. MQ-2 is not a chlorine-specific detector and must not be used to declare chlorine area SAFE.</div></div>
+ </section>
+ <footer>INDUSTRIAL WATER QUALITY ANALYSER · Values show “--” until genuine sensor telemetry is connected · Schematic not to scale</footer>
+</main>
 </body>
 </html>
