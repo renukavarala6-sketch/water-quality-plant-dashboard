@@ -17,7 +17,7 @@ main{max-width:1600px;margin:auto;padding:16px}.top{display:flex;justify-content
 svg{display:block;width:100%;height:auto;min-width:780px}.diagram{overflow-x:auto;background:linear-gradient(180deg,#0d1c2c,#0a1725)}
 .tank{fill:#152e42;stroke:#a2b8ca;stroke-width:3}.tankwater{fill:url(#rawGrad);transition:y 1s,height 1s}.treatedwater{fill:url(#treatedGrad);transition:y 1s,height 1s}
 .pipebase{fill:none;stroke:#536d82;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}.waterflow{fill:none;stroke:#40c4fa;stroke-width:7;stroke-dasharray:16 17;stroke-linecap:round;opacity:.25}.waterflow.active{opacity:1;animation:flow 1s linear infinite}
-.gasline{fill:none;stroke:#edca64;stroke-width:7;stroke-dasharray:9 8;stroke-linecap:round}
+.gasline{fill:none;stroke:#edca64;stroke-width:7;stroke-dasharray:9 8;stroke-linecap:round;opacity:.25}.gasline.active{opacity:1;animation:flow .8s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-66}}
 .label{fill:#e6f1fa;font-size:17px;font-weight:bold}.sub{fill:#9bb2c7;font-size:12px}.small{fill:#b5c8d8;font-size:11px}
 .pumpbody{fill:#29475f;stroke:#b6c9d7;stroke-width:3}.rotor{transform-box:fill-box;transform-origin:center;fill:#4bc8f2}.rotor.running{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
@@ -46,40 +46,45 @@ footer{text-align:center;color:#718ba3;font-size:10px;padding:14px}
 <linearGradient id="treatedGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#52ead0"/><stop offset="1" stop-color="#078c85"/></linearGradient>
 <linearGradient id="steel" x1="0" x2="1"><stop stop-color="#314b61"/><stop offset=".5" stop-color="#91a8b8"/><stop offset="1" stop-color="#2b4358"/></linearGradient>
 </defs>
-<!-- Raw tank -->
-<text x="80" y="65" class="label">RAW WATER TANK</text><text x="80" y="87" class="sub">Untreated water</text>
-<rect x="75" y="125" width="245" height="390" rx="22" class="tank"/>
-<rect id="rawFill" x="80" y="290" width="235" height="220" rx="8" fill="url(#rawGrad)"/>
-<path d="M81 290 Q120 280 160 290 T240 290 T314 290" fill="none" stroke="#a4efff" stroke-width="4"/>
-<text x="197" y="390" text-anchor="middle" class="label">RAW WATER</text><text x="197" y="415" text-anchor="middle" class="small">STORAGE</text>
-<!-- pipeline and motor -->
-<path d="M320 420 H425 V330 H510" class="pipebase"/><path d="M320 420 H425 V330 H510" id="flowA" class="waterflow"/>
-<text x="405" y="230" class="label">MOTOR / PUMP</text><text x="405" y="252" class="sub">P-101 · Dashboard control</text>
-<circle cx="555" cy="330" r="58" class="pumpbody"/><circle cx="555" cy="330" r="39" fill="#10283b" stroke="#a8bdcc" stroke-width="2"/>
-<g id="rotor" class="rotor"><path d="M541 301 L579 330 L541 359Z"/></g>
-<rect x="510" y="395" width="90" height="15" rx="5" fill="#7890a4" stroke="#c0cfda" stroke-width="2"/>
-<path d="M613 330 H720" class="pipebase"/><path d="M613 330 H720" id="flowB" class="waterflow"/>
-<!-- chlorine cylinder and injection -->
-<text x="760" y="80" class="label">CHLORINE GAS DOSING</text><text x="760" y="102" class="sub">Cylinder · Regulator · Flow meter · Injector</text>
-<g transform="translate(800 130)"><rect x="0" y="18" width="62" height="190" rx="28" fill="url(#steel)" stroke="#c5d4df" stroke-width="3"/><rect x="22" y="0" width="18" height="25" rx="3" fill="#91a8b8" stroke="#d0dce5"/><rect x="10" y="75" width="42" height="32" rx="5" fill="#dce5eb"/><text x="31" y="96" text-anchor="middle" fill="#263b4d" font-size="15" font-weight="bold">Cl₂</text></g>
-<path d="M831 130 V115 H1030 V170" class="gasline"/>
-<rect x="1005" y="170" width="54" height="65" rx="7" fill="#344f65" stroke="#b5c7d4" stroke-width="2"/><circle cx="1032" cy="188" r="12" fill="#102236" stroke="#d8e4ec" stroke-width="2"/><path d="M1032 188 L1039 180" stroke="#f2d16b" stroke-width="3"/><text x="1032" y="253" text-anchor="middle" class="small">REGULATOR</text>
-<path d="M1032 235 V280 H1110" class="gasline"/>
-<rect x="1110" y="250" width="38" height="90" rx="6" fill="#344f65" stroke="#b5c7d4" stroke-width="2"/><rect x="1121" y="263" width="16" height="62" rx="7" fill="#d8e7ed"/><circle cx="1129" cy="295" r="6" fill="#f4ce60"/><text x="1129" y="360" text-anchor="middle" class="small">FLOW METER</text>
-<path d="M1148 295 H1190 V330" class="gasline"/>
-<!-- Injection point -->
-<circle cx="720" cy="330" r="13" fill="#edca64" stroke="#fff0ad" stroke-width="2"/><path d="M720 330 V280 H760" class="gasline"/><text x="720" y="390" text-anchor="middle" class="small">CHLORINE INJECTION</text>
-<text x="890" y="390" class="small">Water colour changes after dosing (visual effect)</text>
-<!-- treated line and tank -->
-<path d="M720 330 H1195 V420 H1240" class="pipebase"/><path d="M720 330 H1195 V420 H1240" id="flowC" class="waterflow"/>
-<path d="M720 330 H1195 V420 H1240" id="treatedFlow" fill="none" stroke="#35d8bf" stroke-width="7" stroke-dasharray="16 17" stroke-linecap="round" opacity=".0"/>
-<text x="1110" y="65" class="label">TREATED WATER TANK</text><text x="1110" y="87" class="sub">Chlorinated water storage</text>
-<rect x="1110" y="125" width="245" height="390" rx="22" class="tank"/>
-<rect id="treatedFill" x="1115" y="420" width="235" height="90" rx="8" fill="url(#treatedGrad)"/>
-<path d="M1116 420 Q1155 410 1195 420 T1275 420 T1349 420" fill="none" stroke="#a4fff0" stroke-width="4"/>
-<text x="1232" y="465" text-anchor="middle" class="label">TREATED WATER</text>
-<text x="1232" y="488" text-anchor="middle" class="small">STORAGE</text>
-<text x="75" y="565" class="sub">Raw water tank</text><text x="1110" y="565" class="sub">Treated water tank</text>
+<!-- Raw water tank -->
+<text x="65" y="65" class="label">RAW WATER TANK</text><text x="65" y="87" class="sub">Untreated water</text>
+<rect x="60" y="125" width="230" height="390" rx="22" class="tank"/>
+<rect id="rawFill" x="65" y="290" width="220" height="220" rx="8" fill="url(#rawGrad)"/>
+<path id="rawWave" d="M66 290 Q105 280 145 290 T225 290 T284 290" fill="none" stroke="#a4efff" stroke-width="4"/>
+<text x="175" y="390" text-anchor="middle" class="label">RAW WATER</text><text x="175" y="415" text-anchor="middle" class="small">LEVEL: <tspan id="rawPct">100%</tspan></text>
+<!-- suction / pump / discharge -->
+<path d="M290 420 H380 V330 H445" class="pipebase"/><path d="M290 420 H380 V330 H445" id="flowA" class="waterflow"/>
+<text x="385" y="225" class="label">MOTOR / PUMP</text><text x="385" y="247" class="sub">P-101 · Dashboard control</text>
+<circle cx="490" cy="330" r="55" class="pumpbody"/><circle cx="490" cy="330" r="38" fill="#10283b" stroke="#a8bdcc" stroke-width="2"/>
+<g id="rotor" class="rotor"><path d="M477 301 L515 330 L477 359Z"/></g>
+<rect x="445" y="395" width="90" height="15" rx="5" fill="#7890a4" stroke="#c0cfda" stroke-width="2"/>
+<path d="M545 330 H720" class="pipebase"/><path d="M545 330 H720" id="flowB" class="waterflow"/>
+<!-- chlorine cylinder, regulator and flow meter -->
+<text x="770" y="65" class="label">CHLORINE GAS DOSING</text><text x="770" y="87" class="sub">Cylinder → Regulator → Flow meter → Injector</text>
+<g transform="translate(785 130)"><rect x="0" y="18" width="62" height="190" rx="28" fill="url(#steel)" stroke="#c5d4df" stroke-width="3"/><rect x="22" y="0" width="18" height="25" rx="3" fill="#91a8b8" stroke="#d0dce5"/><rect x="10" y="75" width="42" height="32" rx="5" fill="#dce5eb"/><text x="31" y="96" text-anchor="middle" fill="#263b4d" font-size="15" font-weight="bold">Cl₂</text></g>
+<!-- Continuous gas route: cylinder to regulator to rotameter to injector -->
+<path d="M816 130 V112 H960 V165" class="gasline"/>
+<rect x="934" y="165" width="54" height="65" rx="7" fill="#344f65" stroke="#b5c7d4" stroke-width="2"/><circle cx="961" cy="184" r="12" fill="#102236" stroke="#d8e4ec" stroke-width="2"/><path d="M961 184 L968 176" stroke="#f2d16b" stroke-width="3"/><text x="961" y="248" text-anchor="middle" class="small">REGULATOR</text>
+<path d="M961 230 V270 H1080 V300" class="gasline"/>
+<rect x="1061" y="300" width="38" height="82" rx="6" fill="#344f65" stroke="#b5c7d4" stroke-width="2"/><rect x="1072" y="311" width="16" height="58" rx="7" fill="#d8e7ed"/><circle cx="1080" cy="341" r="6" fill="#f4ce60"/><text x="1080" y="402" text-anchor="middle" class="small">FLOW METER</text>
+<path d="M1080 382 V430 H720 V330" class="gasline" id="gasFlow"/>
+<g id="gasBubbles"><circle cx="1080" cy="405" r="5" fill="#ffe58a"/><circle cx="1010" cy="430" r="4" fill="#ffe58a"/><circle cx="940" cy="430" r="5" fill="#ffe58a"/></g>
+<!-- Injection point and mixing indication -->
+<circle cx="720" cy="330" r="15" fill="#edca64" stroke="#fff0ad" stroke-width="3"/>
+<path d="M710 330 L730 330 M720 320 L720 340" stroke="#fff4c4" stroke-width="3"/>
+<text x="720" y="390" text-anchor="middle" class="small">INJECTION / MIXING</text>
+<text x="745" y="470" class="small">Blue raw water + chlorine dosing → teal treated water</text>
+<!-- treated-water pipeline continues after dosing -->
+<path d="M720 330 H1150 V420 H1190" class="pipebase"/>
+<path d="M720 330 H1150 V420 H1190" id="flowC" class="waterflow"/>
+<path d="M720 330 H1150 V420 H1190" id="treatedFlow" fill="none" stroke="#35d8bf" stroke-width="7" stroke-dasharray="16 17" stroke-linecap="round" opacity="0"/>
+<text x="1130" y="65" class="label">TREATED WATER TANK</text><text x="1130" y="87" class="sub">Chlorinated water storage</text>
+<rect x="1120" y="125" width="230" height="390" rx="22" class="tank"/>
+<rect id="treatedFill" x="1125" y="420" width="220" height="90" rx="8" fill="url(#treatedGrad)"/>
+<path id="treatedWave" d="M1126 420 Q1165 410 1205 420 T1285 420 T1344 420" fill="none" stroke="#a4fff0" stroke-width="4"/>
+<text x="1235" y="465" text-anchor="middle" class="label">TREATED WATER</text>
+<text x="1235" y="488" text-anchor="middle" class="small">LEVEL: <tspan id="treatedPct">0%</tspan></text>
+<text x="60" y="565" class="sub">Raw water tank</text><text x="1120" y="565" class="sub">Treated water tank</text>
 </svg>
 </div>
 <div class="controls">
@@ -103,8 +108,31 @@ footer{text-align:center;color:#718ba3;font-size:10px;padding:14px}
  const flows=['flowA','flowB','flowC'];
  const raw=document.getElementById('rawFill');
  const treated=document.getElementById('treatedFill');
+ const gas=document.getElementById('gasFlow');
+ const treatedFlow=document.getElementById('treatedFlow');
+ const rawPct=document.getElementById('rawPct');
+ const treatedPct=document.getElementById('treatedPct');
  const level=document.getElementById('levelMetric');
- let running=false, fill=0;
+ const rawWave=document.getElementById('rawWave');
+ const treatedWave=document.getElementById('treatedWave');
+ let running=false, rawHeight=220, treatedHeight=90, timer=null;
+ const rawBottom=510, treatedBottom=510, maxHeight=310;
+ function updateLevels(){
+   const rawY=rawBottom-rawHeight, treatedY=treatedBottom-treatedHeight;
+   raw.setAttribute('y',rawY); raw.setAttribute('height',rawHeight);
+   treated.setAttribute('y',treatedY); treated.setAttribute('height',treatedHeight);
+   rawWave.setAttribute('transform',`translate(0 ${rawY-290})`);
+   treatedWave.setAttribute('transform',`translate(0 ${treatedY-420})`);
+   rawPct.textContent=Math.round(rawHeight/maxHeight*100)+'%';
+   treatedPct.textContent=Math.round(treatedHeight/maxHeight*100)+'%';
+   level.textContent=Math.round(treatedHeight/maxHeight*100)+'%';
+ }
+ function stopAtLimits(){
+   if(rawHeight<=0 || treatedHeight>=maxHeight){
+     running=false; clearInterval(timer); timer=null; render();
+     status.textContent='Simulation complete · Raw tank empty / treated tank full.';
+   }
+ }
  function render(){
    btn.textContent=running?'MOTOR ON':'MOTOR OFF';
    btn.classList.toggle('off',!running);
@@ -113,25 +141,23 @@ footer{text-align:center;color:#718ba3;font-size:10px;padding:14px}
    state.classList.toggle('on',running);
    rotor.classList.toggle('running',running);
    flows.forEach(id=>document.getElementById(id).classList.toggle('active',running));
-   document.getElementById('treatedFlow').style.opacity=running?'1':'0';
-   status.textContent=running?'Motor running · Water flow animation active · Chlorine dosing point shown · Treated tank filling (simulation).':'Motor OFF · Water flow simulation stopped.';
+   gas.classList.toggle('active',running);
+   treatedFlow.style.opacity=running?'1':'0';
+   status.textContent=running?'Motor running · Raw water level decreasing · Chlorine gas flow shown to injector · Teal treated water flowing to storage.':'Motor OFF · Water and chlorine flow animations stopped.';
  }
  btn.addEventListener('click',()=>{
    running=!running;
    if(running){
-     const timer=setInterval(()=>{
-       if(!running){clearInterval(timer);return;}
-       fill=Math.min(100,fill+2);
-       const h=90+(fill/100)*205;
-       treated.setAttribute('y',String(510-h));
-       treated.setAttribute('height',String(h));
-       level.textContent=fill+'%';
-       if(fill>=100)clearInterval(timer);
-     },500);
-   }
+     if(rawHeight<=0 || treatedHeight>=maxHeight){rawHeight=220;treatedHeight=90;updateLevels();}
+     timer=setInterval(()=>{
+       if(!running)return;
+       const transfer=Math.min(1.15,rawHeight,maxHeight-treatedHeight);
+       rawHeight-=transfer; treatedHeight+=transfer; updateLevels(); stopAtLimits();
+     },180);
+   } else if(timer){clearInterval(timer);timer=null;}
    render();
  });
- render();
+ updateLevels(); render();
 })();
 </script>
 </body></html>
