@@ -1,163 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Water Treatment Plant | SCADA</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water Treatment Plant Dashboard</title>
 <style>
-:root{--bg:#071321;--panel:#102238;--line:#29445e;--text:#eaf5ff;--muted:#91a9bf;--blue:#39bdf8;--teal:#20d6b3;--yellow:#f0cb62;--red:#ff6666}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#17314a,#071321 65%);color:var(--text);font:14px Arial,sans-serif}
-header{padding:14px 22px;display:flex;justify-content:space-between;align-items:center;background:#0b1a2b;border-bottom:1px solid #294057}
-h1{margin:0;font-size:20px;letter-spacing:1px}header p{margin:4px 0 0;color:var(--muted);font-size:11px;letter-spacing:1px}
-.pill{padding:8px 13px;border:1px solid #38536d;border-radius:20px;background:#13283d;font-size:11px;color:#c9d8e6}
-main{max-width:1600px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px;color:#9db5ca;font-size:11px;letter-spacing:1px}
-.notice{color:#ffdc82;background:#382e18;border:1px solid #75602d;border-radius:5px;padding:7px 10px;font-size:10px}
-.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:12px}.metric,.panel,.info{background:linear-gradient(145deg,#142a40,#0d1d2e);border:1px solid #2b455f;border-radius:10px}
-.metric{padding:11px;min-height:76px}.metric span{display:block;color:#9ab0c4;font-size:10px;text-transform:uppercase;letter-spacing:.7px}.metric b{display:block;font-size:21px;margin:7px 0;color:#effaff}.metric small{font-size:10px;color:#829bb1}
-.panel{overflow:hidden}.panelhead{padding:13px 16px;background:#12263b;border-bottom:1px solid #2b455f;display:flex;justify-content:space-between;align-items:center}.panelhead b{font-size:12px;letter-spacing:1px}.panelhead span{font-size:10px;color:#8fa8bd}
-svg{display:block;width:100%;height:auto;min-width:780px}.diagram{overflow-x:auto;background:linear-gradient(180deg,#0d1c2c,#0a1725)}
-.tank{fill:#152e42;stroke:#a2b8ca;stroke-width:3}.tankwater{fill:url(#rawGrad);transition:y 1s,height 1s}.treatedwater{fill:url(#treatedGrad);transition:y 1s,height 1s}
-.pipebase{fill:none;stroke:#536d82;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}.waterflow{fill:none;stroke:#40c4fa;stroke-width:7;stroke-dasharray:16 17;stroke-linecap:round;opacity:.25}.waterflow.active{opacity:1;animation:flow 1s linear infinite}
-.gasline{fill:none;stroke:#edca64;stroke-width:7;stroke-dasharray:9 8;stroke-linecap:round;opacity:.25}.gasline.active{opacity:1;animation:flow .8s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-66}}
-.label{fill:#e6f1fa;font-size:17px;font-weight:bold}.sub{fill:#9bb2c7;font-size:12px}.small{fill:#b5c8d8;font-size:11px}
-.pumpbody{fill:#29475f;stroke:#b6c9d7;stroke-width:3}.rotor{transform-box:fill-box;transform-origin:center;fill:#4bc8f2}.rotor.running{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #2b455f;background:#102238}
-button{border:0;border-radius:7px;padding:12px 23px;font-weight:bold;cursor:pointer;font-size:13px;color:#061521;background:#22d68b;box-shadow:0 4px 14px #0005}
-button.off{background:#ff7272}button:focus{outline:2px solid white;outline-offset:3px}
-.state{font-weight:bold;color:#ff8888}.state.on{color:#39e6a0}.hint{font-size:11px;color:#91a9bf;flex:1}
-.bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:12px}.info{padding:13px}.info h3{margin:0 0 9px;font-size:11px;letter-spacing:1px;color:#c3dced}.warning{font-size:11px;line-height:1.5;color:#f4d58c;background:#302817;border:1px solid #68532b;border-radius:6px;padding:10px}
-footer{text-align:center;color:#718ba3;font-size:10px;padding:14px}
-@media(max-width:900px){.metrics{grid-template-columns:repeat(3,1fr)}.bottom{grid-template-columns:1fr}}
-@media(max-width:560px){header{padding:12px}.metrics{grid-template-columns:repeat(2,1fr)}main{padding:10px}.top{align-items:flex-start;gap:8px;flex-direction:column}}
+*{box-sizing:border-box}body{margin:0;background:#081525;color:#eaf5ff;font-family:Arial,sans-serif}
+header{padding:16px 22px;background:#0c1b2c;border-bottom:1px solid #2b435a;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:21px;margin:0;letter-spacing:1px}header small{display:block;color:#94abc0;margin-top:5px;font-size:11px;letter-spacing:1px}
+.status{font-size:11px;border:1px solid #38536b;border-radius:18px;padding:9px 13px;color:#f4d27b;background:#13283d}
+main{max-width:1500px;margin:auto;padding:16px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:13px}
+.metric,.panel{background:linear-gradient(145deg,#142a40,#0d1c2d);border:1px solid #2b455e;border-radius:10px}
+.metric{padding:12px}.metric span{font-size:10px;color:#9ab0c4;letter-spacing:1px}.metric b{display:block;font-size:21px;margin:7px 0}.metric small{font-size:10px;color:#829bb1}
+.panel{overflow:hidden}.heading{padding:13px 16px;background:#14283d;border-bottom:1px solid #2b455e;font-weight:bold;font-size:12px;letter-spacing:1px}
+.diagram{overflow-x:auto;background:linear-gradient(#0d1d2d,#0a1725)}svg{display:block;width:100%;min-width:780px;height:auto}
+.tank{fill:#162d42;stroke:#a9bfce;stroke-width:3}.water{transition:y 8s linear,height 8s linear}.pipe{fill:none;stroke:#536f86;stroke-width:19;stroke-linecap:round;stroke-linejoin:round}.flow{fill:none;stroke:#44c4fa;stroke-width:7;stroke-dasharray:7 24;stroke-linecap:round;opacity:.2}.flow.run{opacity:1;animation:watermove 3.5s linear infinite}@keyframes watermove{to{stroke-dashoffset:-124}}
+.gas{fill:none;stroke:#f0d16b;stroke-width:5;stroke-dasharray:4 10;stroke-linecap:round;opacity:.25}.gas.run{opacity:1;animation:gasmove 2.4s linear infinite}@keyframes gasmove{to{stroke-dashoffset:-56}}
+.rotor{transform-box:fill-box;transform-origin:center}.rotor.run{animation:spin 2.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.label{fill:#eaf5ff;font-size:18px;font-weight:bold}.sub{fill:#9cb3c7;font-size:12px}.tanktext{fill:white;font-size:16px;font-weight:bold}
+.controls{padding:15px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;background:#12243a;border-top:1px solid #2b455e}
+button{padding:12px 28px;border:0;border-radius:8px;background:#20d68d;color:#062016;font-weight:bold;font-size:14px;cursor:pointer}button.off{background:#ff7474;color:#310909}
+#motorState{font-weight:bold;color:#ff8585}#motorState.on{color:#39e6a4}.explain{font-size:11px;color:#91a9bf}
+@media(max-width:800px){.metrics{grid-template-columns:repeat(2,1fr)}header{padding:12px}main{padding:10px}}
 </style></head>
 <body>
-<header><div><h1>WATER TREATMENT PLANT</h1><p>INDUSTRIAL PROCESS MONITORING • SCADA VIEW</p></div><div class="pill">DATA: <b style="color:#ffd77b">NOT CONNECTED</b></div></header>
+<header><div><h1>WATER TREATMENT PLANT</h1><small>INDUSTRIAL PROCESS MONITORING • SCADA VIEW</small></div><div class="status">DATA: NOT CONNECTED</div></header>
 <main>
-<div class="top"><span>PLANT OVERVIEW / PROCESS FLOW</span><span class="notice">DASHBOARD SIMULATION · NO REAL MOTOR CONNECTION</span></div>
 <section class="metrics">
-<div class="metric"><span>pH</span><b>--</b><small>Sensor not connected</small></div><div class="metric"><span>TDS</span><b>--</b><small>Sensor not connected</small></div><div class="metric"><span>EC</span><b>--</b><small>Sensor not connected</small></div><div class="metric"><span>ORP</span><b>--</b><small>Sensor not connected</small></div><div class="metric"><span>Turbidity</span><b>--</b><small>Sensor not connected</small></div><div class="metric"><span>Tank level</span><b id="levelMetric">--</b><small>Simulation level only</small></div>
+<div class="metric"><span>pH</span><b>--</b><small>Sensor not connected</small></div>
+<div class="metric"><span>TDS</span><b>--</b><small>Sensor not connected</small></div>
+<div class="metric"><span>EC</span><b>--</b><small>Sensor not connected</small></div>
+<div class="metric"><span>ORP</span><b>--</b><small>Sensor not connected</small></div>
+<div class="metric"><span>TURBIDITY</span><b>--</b><small>Sensor not connected</small></div>
 </section>
 <section class="panel">
-<div class="panelhead"><b>RAW WATER → MOTOR PUMP → CHLORINE DOSING → TREATED WATER</b><span>2 TANKS ONLY · SCHEMATIC VIEW</span></div>
+<div class="heading">WATER TREATMENT PROCESS</div>
 <div class="diagram">
-<svg viewBox="0 0 1400 650" role="img" aria-label="Two tank water treatment process with dashboard controlled pump">
+<svg viewBox="0 0 1300 610" role="img" aria-label="Raw water tank flows through motor pump and chlorine injection into treated water tank">
 <defs>
-<linearGradient id="rawGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#40c9f3"/><stop offset="1" stop-color="#0876b1"/></linearGradient>
-<linearGradient id="treatedGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#52ead0"/><stop offset="1" stop-color="#078c85"/></linearGradient>
-<linearGradient id="steel" x1="0" x2="1"><stop stop-color="#314b61"/><stop offset=".5" stop-color="#91a8b8"/><stop offset="1" stop-color="#2b4358"/></linearGradient>
+<linearGradient id="raw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#42c9f5"/><stop offset="1" stop-color="#0877b5"/></linearGradient>
+<linearGradient id="clean" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#52e8cf"/><stop offset="1" stop-color="#078c83"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop stop-color="#304b61"/><stop offset=".5" stop-color="#a3b8c6"/><stop offset="1" stop-color="#30485d"/></linearGradient>
 </defs>
-<!-- Raw water tank -->
-<text x="65" y="65" class="label">RAW WATER TANK</text><text x="65" y="87" class="sub">Untreated water</text>
-<rect x="60" y="125" width="230" height="390" rx="22" class="tank"/>
-<rect id="rawFill" x="65" y="290" width="220" height="220" rx="8" fill="url(#rawGrad)"/>
-<path id="rawWave" d="M66 290 Q105 280 145 290 T225 290 T284 290" fill="none" stroke="#a4efff" stroke-width="4"/>
-<text x="175" y="390" text-anchor="middle" class="label">RAW WATER</text><text x="175" y="415" text-anchor="middle" class="small">LEVEL: <tspan id="rawPct">100%</tspan></text>
-<!-- suction / pump / discharge -->
-<path d="M290 420 H380 V330 H445" class="pipebase"/><path d="M290 420 H380 V330 H445" id="flowA" class="waterflow"/>
-<text x="385" y="225" class="label">MOTOR / PUMP</text><text x="385" y="247" class="sub">P-101 · Dashboard control</text>
-<circle cx="490" cy="330" r="55" class="pumpbody"/><circle cx="490" cy="330" r="38" fill="#10283b" stroke="#a8bdcc" stroke-width="2"/>
-<g id="rotor" class="rotor"><path d="M477 301 L515 330 L477 359Z"/></g>
-<rect x="445" y="395" width="90" height="15" rx="5" fill="#7890a4" stroke="#c0cfda" stroke-width="2"/>
-<path d="M545 330 H720" class="pipebase"/><path d="M545 330 H720" id="flowB" class="waterflow"/>
-<!-- chlorine cylinder, regulator and flow meter -->
-<text x="770" y="65" class="label">CHLORINE GAS DOSING</text><text x="770" y="87" class="sub">Cylinder → Regulator → Flow meter → Injector</text>
-<g transform="translate(785 130)"><rect x="0" y="18" width="62" height="190" rx="28" fill="url(#steel)" stroke="#c5d4df" stroke-width="3"/><rect x="22" y="0" width="18" height="25" rx="3" fill="#91a8b8" stroke="#d0dce5"/><rect x="10" y="75" width="42" height="32" rx="5" fill="#dce5eb"/><text x="31" y="96" text-anchor="middle" fill="#263b4d" font-size="15" font-weight="bold">Cl₂</text></g>
-<!-- Continuous gas route: cylinder to regulator to rotameter to injector -->
-<path d="M816 130 V112 H960 V165" class="gasline"/>
-<rect x="934" y="165" width="54" height="65" rx="7" fill="#344f65" stroke="#b5c7d4" stroke-width="2"/><circle cx="961" cy="184" r="12" fill="#102236" stroke="#d8e4ec" stroke-width="2"/><path d="M961 184 L968 176" stroke="#f2d16b" stroke-width="3"/><text x="961" y="248" text-anchor="middle" class="small">REGULATOR</text>
-<path d="M961 230 V270 H1080 V300" class="gasline"/>
-<rect x="1061" y="300" width="38" height="82" rx="6" fill="#344f65" stroke="#b5c7d4" stroke-width="2"/><rect x="1072" y="311" width="16" height="58" rx="7" fill="#d8e7ed"/><circle cx="1080" cy="341" r="6" fill="#f4ce60"/><text x="1080" y="402" text-anchor="middle" class="small">FLOW METER</text>
-<path d="M1080 382 V430 H720 V330" class="gasline" id="gasFlow"/>
-<g id="gasBubbles"><circle cx="1080" cy="405" r="5" fill="#ffe58a"/><circle cx="1010" cy="430" r="4" fill="#ffe58a"/><circle cx="940" cy="430" r="5" fill="#ffe58a"/></g>
-<!-- Injection point and mixing indication -->
-<circle cx="720" cy="330" r="15" fill="#edca64" stroke="#fff0ad" stroke-width="3"/>
-<path d="M710 330 L730 330 M720 320 L720 340" stroke="#fff4c4" stroke-width="3"/>
-<text x="720" y="390" text-anchor="middle" class="small">INJECTION / MIXING</text>
-<text x="745" y="470" class="small">Blue raw water + chlorine dosing → teal treated water</text>
-<!-- treated-water pipeline continues after dosing -->
-<path d="M720 330 H1150 V420 H1190" class="pipebase"/>
-<path d="M720 330 H1150 V420 H1190" id="flowC" class="waterflow"/>
-<path d="M720 330 H1150 V420 H1190" id="treatedFlow" fill="none" stroke="#35d8bf" stroke-width="7" stroke-dasharray="16 17" stroke-linecap="round" opacity="0"/>
-<text x="1130" y="65" class="label">TREATED WATER TANK</text><text x="1130" y="87" class="sub">Chlorinated water storage</text>
-<rect x="1120" y="125" width="230" height="390" rx="22" class="tank"/>
-<rect id="treatedFill" x="1125" y="420" width="220" height="90" rx="8" fill="url(#treatedGrad)"/>
-<path id="treatedWave" d="M1126 420 Q1165 410 1205 420 T1285 420 T1344 420" fill="none" stroke="#a4fff0" stroke-width="4"/>
-<text x="1235" y="465" text-anchor="middle" class="label">TREATED WATER</text>
-<text x="1235" y="488" text-anchor="middle" class="small">LEVEL: <tspan id="treatedPct">0%</tspan></text>
-<text x="60" y="565" class="sub">Raw water tank</text><text x="1120" y="565" class="sub">Treated water tank</text>
+<!-- Left tank -->
+<text x="75" y="58" class="label">RAW WATER TANK</text>
+<rect x="70" y="95" width="245" height="405" rx="22" class="tank"/>
+<rect id="rawWater" x="76" y="195" width="233" height="299" rx="8" fill="url(#raw)" class="water"/>
+<path id="rawWave" d="M77 195 Q115 185 155 195 T233 195 T308 195" fill="none" stroke="#a9f0ff" stroke-width="4"/>
+<text x="192" y="350" text-anchor="middle" class="tanktext">RAW WATER</text>
+<!-- pipeline + pump -->
+<path d="M315 390 H405 V300 H500" class="pipe"/>
+<path id="flow1" d="M315 390 H405 V300 H500" class="flow"/>
+<text x="390" y="210" class="label">MOTOR / PUMP</text>
+<circle cx="550" cy="300" r="58" fill="#29465d" stroke="#b5c9d7" stroke-width="3"/>
+<circle cx="550" cy="300" r="42" fill="#10283b" stroke="#a9bfce" stroke-width="2"/>
+<g id="rotor" class="rotor"><path d="M538 270 L579 300 L538 330Z" fill="#4bc8f2"/></g>
+<rect x="510" y="365" width="80" height="14" rx="5" fill="#8299aa" stroke="#d0dce5" stroke-width="2"/>
+<path d="M608 300 H1120" class="pipe"/>
+<path id="flow2" d="M608 300 H1120" class="flow"/>
+<!-- Simple chlorine addition: no regulator / meter / injector apparatus -->
+<g transform="translate(760 95)">
+<rect x="0" y="24" width="68" height="165" rx="30" fill="url(#metal)" stroke="#c4d4df" stroke-width="3"/>
+<rect x="24" y="0" width="20" height="31" rx="4" fill="#a8bbc8" stroke="#d4e0e8"/>
+<rect x="11" y="82" width="46" height="34" rx="5" fill="#e4edf2"/>
+<text x="34" y="105" text-anchor="middle" fill="#263c4d" font-size="15" font-weight="bold">Cl₂</text>
+</g>
+<text x="850" y="120" class="label">CHLORINE</text>
+<text x="850" y="142" class="sub">Chlorine is added to flowing water</text>
+<path d="M794 285 V240 H850 V300" class="gas"/>
+<path id="gasFlow" d="M794 285 V240 H850 V300" class="gas"/>
+<circle cx="850" cy="300" r="12" fill="#f0d16b" stroke="#fff0ae" stroke-width="3"/>
+<text x="850" y="345" text-anchor="middle" class="sub">CHLORINE MIXING POINT</text>
+<text x="850" y="372" text-anchor="middle" class="sub">Blue water changes to teal after dosing</text>
+<!-- Treated water tank -->
+<text x="1015" y="58" class="label">TREATED WATER TANK</text>
+<rect x="1010" y="95" width="245" height="405" rx="22" class="tank"/>
+<rect id="treatedWater" x="1016" y="395" width="233" height="99" rx="8" fill="url(#clean)" class="water"/>
+<path id="treatedWave" d="M1017 395 Q1055 385 1095 395 T1173 395 T1248 395" fill="none" stroke="#a9fff0" stroke-width="4"/>
+<text x="1132" y="445" text-anchor="middle" class="tanktext">TREATED WATER</text>
+<text x="1132" y="470" text-anchor="middle" fill="#e5fffa" font-size="12" id="tankPercent">20%</text>
+<text x="70" y="540" class="sub">Water level reduces slowly while motor is ON</text>
+<text x="1010" y="540" class="sub">Treated water level rises slowly</text>
 </svg>
 </div>
 <div class="controls">
-<button id="motorBtn" type="button" class="off" aria-pressed="false">MOTOR OFF</button>
-<span id="motorState" class="state">● MOTOR STOPPED</span>
-<span class="hint">Button controls only this dashboard animation. It does not switch a physical motor.</span>
+<button id="motorButton" class="off" type="button" aria-pressed="false">MOTOR OFF</button>
+<span id="motorState">● MOTOR STOPPED</span>
+<span class="explain">Dashboard simulation only — not connected to a physical motor.</span>
 </div>
 </section>
-<section class="bottom">
-<div class="info"><h3>PROCESS STATUS</h3><div id="processStatus" class="small">Motor OFF · No water flow simulation.</div></div>
-<div class="info"><h3>SAFETY NOTE</h3><div class="warning">Chlorine gas is toxic. This diagram is a visual learning simulation only. Never operate a chlorine dosing system without certified equipment, gas detection, ventilation, interlocks and trained supervision. MQ-2 is not a chlorine-specific detector.</div></div>
-</section>
-<footer>INDUSTRIAL WATER QUALITY ANALYSER · Live sensor values appear only after genuine sensor data is connected.</footer>
 </main>
 <script>
-(() => {
- const btn=document.getElementById('motorBtn');
- const state=document.getElementById('motorState');
- const status=document.getElementById('processStatus');
- const rotor=document.getElementById('rotor');
- const flows=['flowA','flowB','flowC'];
- const raw=document.getElementById('rawFill');
- const treated=document.getElementById('treatedFill');
- const gas=document.getElementById('gasFlow');
- const treatedFlow=document.getElementById('treatedFlow');
- const rawPct=document.getElementById('rawPct');
- const treatedPct=document.getElementById('treatedPct');
- const level=document.getElementById('levelMetric');
- const rawWave=document.getElementById('rawWave');
- const treatedWave=document.getElementById('treatedWave');
- let running=false, rawHeight=220, treatedHeight=90, timer=null;
- const rawBottom=510, treatedBottom=510, maxHeight=310;
- function updateLevels(){
-   const rawY=rawBottom-rawHeight, treatedY=treatedBottom-treatedHeight;
-   raw.setAttribute('y',rawY); raw.setAttribute('height',rawHeight);
-   treated.setAttribute('y',treatedY); treated.setAttribute('height',treatedHeight);
-   rawWave.setAttribute('transform',`translate(0 ${rawY-290})`);
-   treatedWave.setAttribute('transform',`translate(0 ${treatedY-420})`);
-   rawPct.textContent=Math.round(rawHeight/maxHeight*100)+'%';
-   treatedPct.textContent=Math.round(treatedHeight/maxHeight*100)+'%';
-   level.textContent=Math.round(treatedHeight/maxHeight*100)+'%';
+(()=>{
+ const btn=document.getElementById('motorButton'), state=document.getElementById('motorState');
+ const raw=document.getElementById('rawWater'), treated=document.getElementById('treatedWater');
+ const rawWave=document.getElementById('rawWave'), treatedWave=document.getElementById('treatedWave');
+ const percent=document.getElementById('tankPercent'), rotor=document.getElementById('rotor');
+ const flow=[document.getElementById('flow1'),document.getElementById('flow2')], gas=document.getElementById('gasFlow');
+ let on=false, rawLevel=75, treatedLevel=20, last=0, raf=0;
+ function draw(){
+   const rawH=rawLevel*3.99, treatH=treatedLevel*3.99;
+   const rawY=494-rawH, treatY=494-treatH;
+   raw.setAttribute('y',rawY); raw.setAttribute('height',rawH);
+   treated.setAttribute('y',treatY); treated.setAttribute('height',treatH);
+   rawWave.setAttribute('d',`M77 ${rawY} Q115 ${rawY-10} 155 ${rawY} T233 ${rawY} T308 ${rawY}`);
+   treatedWave.setAttribute('d',`M1017 ${treatY} Q1055 ${treatY-10} 1095 ${treatY} T1173 ${treatY} T1248 ${treatY}`);
+   percent.textContent=Math.round(treatedLevel)+'%';
  }
- function stopAtLimits(){
-   if(rawHeight<=0 || treatedHeight>=maxHeight){
-     running=false; clearInterval(timer); timer=null; render();
-     status.textContent='Simulation complete · Raw tank empty / treated tank full.';
+ function loop(t){
+   if(!on){raf=0;return}
+   if(!last)last=t;
+   const dt=Math.min((t-last)/1000,0.1);last=t;
+   // Deliberately slow transfer: about 1.2 percentage points per second.
+   const step=1.2*dt;
+   if(rawLevel>0 && treatedLevel<100){
+     rawLevel=Math.max(0,rawLevel-step);
+     treatedLevel=Math.min(100,treatedLevel+step);
+     draw();
+   }else{
+     on=false; setButton(); return;
    }
+   raf=requestAnimationFrame(loop);
  }
- function render(){
-   btn.textContent=running?'MOTOR ON':'MOTOR OFF';
-   btn.classList.toggle('off',!running);
-   btn.setAttribute('aria-pressed',String(running));
-   state.textContent=running?'● MOTOR RUNNING':'● MOTOR STOPPED';
-   state.classList.toggle('on',running);
-   rotor.classList.toggle('running',running);
-   flows.forEach(id=>document.getElementById(id).classList.toggle('active',running));
-   gas.classList.toggle('active',running);
-   treatedFlow.style.opacity=running?'1':'0';
-   status.textContent=running?'Motor running · Raw water level decreasing · Chlorine gas flow shown to injector · Teal treated water flowing to storage.':'Motor OFF · Water and chlorine flow animations stopped.';
+ function setButton(){
+   btn.textContent=on?'MOTOR ON':'MOTOR OFF';
+   btn.classList.toggle('off',!on);btn.setAttribute('aria-pressed',String(on));
+   state.textContent=on?'● MOTOR RUNNING':'● MOTOR STOPPED';
+   state.classList.toggle('on',on);rotor.classList.toggle('run',on);
+   flow.forEach(x=>x.classList.toggle('run',on));gas.classList.toggle('run',on);
  }
  btn.addEventListener('click',()=>{
-   running=!running;
-   if(running){
-     if(rawHeight<=0 || treatedHeight>=maxHeight){rawHeight=220;treatedHeight=90;updateLevels();}
-     timer=setInterval(()=>{
-       if(!running)return;
-       const transfer=Math.min(1.15,rawHeight,maxHeight-treatedHeight);
-       rawHeight-=transfer; treatedHeight+=transfer; updateLevels(); stopAtLimits();
-     },180);
-   } else if(timer){clearInterval(timer);timer=null;}
-   render();
+   on=!on;last=0;setButton();
+   if(on && !raf)raf=requestAnimationFrame(loop);
  });
- updateLevels(); render();
+ draw();setButton();
 })();
 </script>
 </body></html>
