@@ -13,7 +13,11 @@ main{max-width:1500px;margin:auto;padding:16px}.metrics{display:grid;grid-templa
 .metric{padding:12px}.metric span{font-size:10px;color:#9ab0c4;letter-spacing:1px}.metric b{display:block;font-size:21px;margin:7px 0}.metric small{font-size:10px;color:#829bb1}
 .panel{overflow:hidden}.heading{padding:13px 16px;background:#14283d;border-bottom:1px solid #2b455e;font-weight:bold;font-size:12px;letter-spacing:1px}
 .diagram{overflow-x:auto;background:linear-gradient(#0d1d2d,#0a1725)}svg{display:block;width:100%;min-width:780px;height:auto}
-.tank{fill:#162d42;stroke:#a9bfce;stroke-width:3}.water{transition:y 8s linear,height 8s linear}.pipe{fill:none;stroke:#536f86;stroke-width:19;stroke-linecap:round;stroke-linejoin:round}.flow{fill:none;stroke:#44c4fa;stroke-width:7;stroke-dasharray:7 24;stroke-linecap:round;opacity:.2}.flow.run{opacity:1;animation:watermove 3.5s linear infinite}@keyframes watermove{to{stroke-dashoffset:-124}}
+.tank{fill:#162d42;stroke:#a9bfce;stroke-width:3}.water{transition:y 8s linear,height 8s linear}.pipe{fill:none;stroke:#536f86;stroke-width:19;stroke-linecap:round;stroke-linejoin:round}.flow{fill:none;stroke:#44c4fa;stroke-width:7;stroke-dasharray:7 24;stroke-linecap:round;opacity:.2}.flow.run{opacity:1;animation:watermove 6s linear infinite}
+#treatedFlow.run{opacity:1;animation:watermove 6s linear infinite}
+#mixPulse.run{opacity:.85;animation:watermove 4s linear infinite}
+#mixRing.run{opacity:1;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{r:12;opacity:.9}100%{r:34;opacity:0}}@keyframes watermove{to{stroke-dashoffset:-124}}
 .gas{fill:none;stroke:#f0d16b;stroke-width:5;stroke-dasharray:4 10;stroke-linecap:round;opacity:.25}.gas.run{opacity:1;animation:gasmove 2.4s linear infinite}@keyframes gasmove{to{stroke-dashoffset:-56}}
 .rotor{transform-box:fill-box;transform-origin:center}.rotor.run{animation:spin 2.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .label{fill:#eaf5ff;font-size:18px;font-weight:bold}.sub{fill:#9cb3c7;font-size:12px}.tanktext{fill:white;font-size:16px;font-weight:bold}
@@ -56,7 +60,10 @@ button{padding:12px 28px;border:0;border-radius:8px;background:#20d68d;color:#06
 <g id="rotor" class="rotor"><path d="M538 270 L579 300 L538 330Z" fill="#4bc8f2"/></g>
 <rect x="510" y="365" width="80" height="14" rx="5" fill="#8299aa" stroke="#d0dce5" stroke-width="2"/>
 <path d="M608 300 H1120" class="pipe"/>
-<path id="flow2" d="M608 300 H1120" class="flow"/>
+<!-- Before chlorine: blue raw water; after chlorine: teal treated water -->
+<path id="flow2" d="M608 300 H850" class="flow"/>
+<path id="treatedFlow" d="M850 300 H1120" fill="none" stroke="#35d8bf" stroke-width="7" stroke-dasharray="7 24" stroke-linecap="round" opacity=".2"/>
+<path id="mixPulse" d="M850 300 H1120" fill="none" stroke="#b7fff2" stroke-width="3" stroke-dasharray="2 30" stroke-linecap="round" opacity="0"/>
 <!-- Simple chlorine addition: no regulator / meter / injector apparatus -->
 <g transform="translate(760 95)">
 <rect x="0" y="24" width="68" height="165" rx="30" fill="url(#metal)" stroke="#c4d4df" stroke-width="3"/>
@@ -69,6 +76,7 @@ button{padding:12px 28px;border:0;border-radius:8px;background:#20d68d;color:#06
 <path d="M794 285 V240 H850 V300" class="gas"/>
 <path id="gasFlow" d="M794 285 V240 H850 V300" class="gas"/>
 <circle cx="850" cy="300" r="12" fill="#f0d16b" stroke="#fff0ae" stroke-width="3"/>
+<circle id="mixRing" cx="850" cy="300" r="18" fill="none" stroke="#ffe68a" stroke-width="3" opacity="0"/>
 <text x="850" y="345" text-anchor="middle" class="sub">CHLORINE MIXING POINT</text>
 <text x="850" y="372" text-anchor="middle" class="sub">Blue water changes to teal after dosing</text>
 <!-- Treated water tank -->
@@ -95,7 +103,7 @@ button{padding:12px 28px;border:0;border-radius:8px;background:#20d68d;color:#06
  const raw=document.getElementById('rawWater'), treated=document.getElementById('treatedWater');
  const rawWave=document.getElementById('rawWave'), treatedWave=document.getElementById('treatedWave');
  const percent=document.getElementById('tankPercent'), rotor=document.getElementById('rotor');
- const flow=[document.getElementById('flow1'),document.getElementById('flow2')], gas=document.getElementById('gasFlow');
+ const flow=[document.getElementById('flow1'),document.getElementById('flow2'),document.getElementById('treatedFlow'),document.getElementById('mixPulse')], gas=document.getElementById('gasFlow'), mixRing=document.getElementById('mixRing');
  let on=false, rawLevel=75, treatedLevel=20, last=0, raf=0;
  function draw(){
    const rawH=rawLevel*3.99, treatH=treatedLevel*3.99;
@@ -110,8 +118,8 @@ button{padding:12px 28px;border:0;border-radius:8px;background:#20d68d;color:#06
    if(!on){raf=0;return}
    if(!last)last=t;
    const dt=Math.min((t-last)/1000,0.1);last=t;
-   // Deliberately slow transfer: about 1.2 percentage points per second.
-   const step=1.2*dt;
+   // Slow transfer: about 0.18 percentage points per second (roughly 7 minutes for a 75% transfer).
+   const step=0.18*dt;
    if(rawLevel>0 && treatedLevel<100){
      rawLevel=Math.max(0,rawLevel-step);
      treatedLevel=Math.min(100,treatedLevel+step);
@@ -126,7 +134,7 @@ button{padding:12px 28px;border:0;border-radius:8px;background:#20d68d;color:#06
    btn.classList.toggle('off',!on);btn.setAttribute('aria-pressed',String(on));
    state.textContent=on?'● MOTOR RUNNING':'● MOTOR STOPPED';
    state.classList.toggle('on',on);rotor.classList.toggle('run',on);
-   flow.forEach(x=>x.classList.toggle('run',on));gas.classList.toggle('run',on);
+   flow.forEach(x=>x.classList.toggle('run',on));gas.classList.toggle('run',on);mixRing.classList.toggle('run',on);
  }
  btn.addEventListener('click',()=>{
    on=!on;last=0;setButton();
