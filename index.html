@@ -45,6 +45,44 @@ button{border:0;border-radius:9px;padding:11px 20px;font-weight:bold;cursor:poin
 .footer{color:#7894a7;text-align:center;font-size:11px;padding:8px}
 @media(max-width:1050px){.metrics{grid-template-columns:repeat(3,1fr)}.status-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){main{padding:13px}.metrics{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:1fr}.center-process{padding:10px 20px}.pipe{width:65%;height:7px;transform:rotate(90deg);margin:14px 0}.tank-card{min-height:300px}.status-grid{grid-template-columns:repeat(2,1fr)}header{padding:18px}}
+
+/* Continuous animated transfer line between both tanks */
+.process{grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:14px}
+.tank-card{position:relative;overflow:visible}
+.tank-card:first-child:after,.tank-card:last-child:before{
+ content:"";position:absolute;top:51%;width:calc(7px + 14px);height:8px;
+ background:#46657a;z-index:2;border-radius:8px
+}
+.tank-card:first-child:after{right:-21px}
+.tank-card:last-child:before{left:-21px}
+.center-process{position:relative;z-index:3}
+.center-process .pipe{height:9px;background:#36576d;border:1px solid #55758a}
+.center-process .pipe:after{
+ content:"";position:absolute;top:0;left:-35%;height:100%;width:30%;
+ background:linear-gradient(90deg,transparent,#65dfff,transparent);
+ opacity:0
+}
+.flowing .center-process .pipe:after{opacity:1;animation:flow 2.3s linear infinite}
+.flowing .tank-card:first-child:after,.flowing .tank-card:last-child:before{
+ background:linear-gradient(90deg,#39bde9,#35d6b1);
+ box-shadow:0 0 10px #42d9e7aa
+}
+.flowing .tank-card:first-child:after:before,.flowing .tank-card:last-child:before:before{content:""}
+/* Animated water surface and treated-water colour */
+#rawWater{background:linear-gradient(180deg,#51c9f2,#0875b7)}
+#treatedWater{background:linear-gradient(180deg,#45e0bd,#078c83)!important}
+.flowing #rawWater:after,.flowing #treatedWater:after{
+ content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(110deg,transparent 0 22px,#ffffff18 23px 27px,transparent 28px 48px);
+ animation:waterShimmer 3.8s linear infinite
+}
+@keyframes waterShimmer{from{transform:translateX(-35px)}to{transform:translateX(35px)}}
+.flow-caption{font-size:10px;color:#9db6c7;text-align:center;letter-spacing:.4px}
+@media(max-width:700px){
+ .process{grid-template-columns:1fr}
+ .tank-card:first-child:after,.tank-card:last-child:before{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -73,8 +111,8 @@ button{border:0;border-radius:9px;padding:11px 20px;font-weight:bold;cursor:poin
     <div class="tank-level" id="rawLevel">65%</div><div class="tank-caption">Ultrasonic level • Preview value</div>
    </div>
    <div class="center-process">
-    <div class="chlorine">CHLORINE<br>GAS</div><div class="gas-line"></div><div class="gas-label">Chlorine addition</div>
-    <div class="pipe"></div><div class="pump" id="pump">⚙</div><div class="pump-label" id="pumpLabel">MOTOR OFF</div><div class="pipe"></div>
+    <div class="chlorine">CHLORINE<br>GAS</div><div class="gas-line"></div><div class="gas-label">Chlorine addition<br><span style="color:#55d6c1">BLUE → TEAL</span></div>
+    <div class="flow-caption">RAW WATER FLOW</div><div class="pipe"></div><div class="pump" id="pump">⚙</div><div class="pump-label" id="pumpLabel">MOTOR OFF</div><div class="pipe"></div><div class="flow-caption">TREATED WATER FLOW</div>
    </div>
    <div class="card tank-card">
     <div class="tank-heading"><h3>Treated Water Tank</h3><span class="tag">TANK 02</span></div>
@@ -110,7 +148,7 @@ function render(){
  document.getElementById('motorStatus').textContent=motorOn?'ON':'OFF';
  document.getElementById('motorStatus').className='status-value '+(motorOn?'green':'red');
 }
-function toggleMotor(){motorOn=!motorOn;render();if(motorOn){timer=setInterval(()=>{if(raw>5&&treated<100){raw=Math.max(5,raw-.35);treated=Math.min(100,treated+.35);render()}else{motorOn=false;clearInterval(timer);render()}},900)}else{clearInterval(timer)}}
+function toggleMotor(){motorOn=!motorOn;render();if(motorOn){timer=setInterval(()=>{if(raw>5&&treated<100){raw=Math.max(5,raw-.28);treated=Math.min(100,treated+.28);render()}else{motorOn=false;clearInterval(timer);render()}},1200)}else{clearInterval(timer)}}
 function resetProcess(){motorOn=false;clearInterval(timer);raw=65;treated=35;render()}
 render();
 </script>
