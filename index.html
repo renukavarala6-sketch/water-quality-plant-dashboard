@@ -32,9 +32,75 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 #rawShimmer,#treatedShimmer{opacity:0}
 .flow-on #rawShimmer,.flow-on #treatedShimmer{opacity:.45;animation:shimmer 3.8s linear infinite}
 @keyframes shimmer{from{transform:translateX(-45px)}to{transform:translateX(45px)}}
-#motorRotor{transform-origin:371px 213px;transition:filter .3s}
-.flow-on #motorRotor{animation:rotate 2.6s linear infinite}
-@keyframes rotate{to{transform:rotate(360deg)}}
+#motorRotor{
+  transform-origin:405px 213px;
+  transition:filter .3s ease;
+}
+ /* Chlorine dosing animation */
+.chlorine-drop{
+  opacity:0;
+  fill:#f4df65;
+  filter:url(#glow);
+}
+
+.flow-on .chlorine-drop{
+  animation:chlorineDose 1.8s ease-in infinite;
+}
+
+.flow-on .drop-two{animation-delay:.6s}
+.flow-on .drop-three{animation-delay:1.2s}
+
+@keyframes chlorineDose{
+  0%{
+    opacity:0;
+    transform:translate(0,0) scale(.5);
+  }
+  25%{opacity:1}
+  75%{
+    opacity:1;
+    transform:translate(42px,17px) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translate(42px,17px) scale(.3);
+  }
+}
+
+/* Blue water changes to teal after chlorine dosing */
+.post-dose-drop{
+  opacity:0;
+  fill:#42dfc2;
+  filter:url(#glow);
+}
+
+.flow-on .post-dose-drop{
+  animation:treatedFlow 2.4s linear infinite;
+}
+
+.flow-on .post-dose-two{animation-delay:1.2s}
+
+@keyframes treatedFlow{
+  0%{
+    opacity:0;
+    transform:translateX(0);
+    fill:#51c9f3;
+  }
+  15%{opacity:1}
+  100%{
+    opacity:1;
+    transform:translateX(110px);
+    fill:#35d9b9;
+  }
+}
+
+.flow-on #motorRotor{
+  animation:motorRunning 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes motorRunning{
+  from{filter:brightness(1)}
+  to{filter:brightness(1.5) drop-shadow(0 0 8px #43d5ff)}
+}
 @media(max-width:1050px){.metrics{grid-template-columns:repeat(3,1fr)}.status-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){main{padding:13px}.metrics{grid-template-columns:repeat(2,1fr)}.status-grid{grid-template-columns:repeat(2,1fr)}header{padding:18px}.diagram-card{padding:4px}.diagram{min-width:720px}.diagram-wrap{overflow-x:auto}}
 </style>
@@ -105,6 +171,19 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 <text x="654" y="95" class="svg-small" font-size="9">Chlorine is added to flowing water</text>
 <path d="M611 200 V210 H655 V237" fill="none" stroke="#e7d96a" stroke-width="3" stroke-dasharray="5 5"/>
 <circle cx="655" cy="210" r="9" fill="#e8dc69" stroke="#fff2a5" stroke-width="2" filter="url(#glow)"/>
+
+ <!-- Animated chlorine drops -->
+<circle class="chlorine-drop drop-one" cx="611" cy="193" r="5"/>
+<circle class="chlorine-drop drop-two" cx="611" cy="193" r="5"/>
+<circle class="chlorine-drop drop-three" cx="611" cy="193" r="5"/>
+
+<!-- Treated water moving after chlorine mixing -->
+<circle class="post-dose-drop" cx="655" cy="210" r="5"/>
+<circle class="post-dose-drop post-dose-two" cx="655" cy="210" r="5"/>
+
+
+
+ 
 <text x="655" y="247" text-anchor="middle" class="svg-small" font-size="9">CHLORINE MIXING POINT</text>
 <text x="655" y="269" text-anchor="middle" class="svg-small" font-size="9">Blue water changes to teal after dosing</text>
 <!-- Explanatory labels -->
