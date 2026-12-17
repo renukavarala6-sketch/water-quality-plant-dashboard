@@ -111,20 +111,96 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 @media(max-width:1050px){.metrics{grid-template-columns:repeat(3,1fr)}.status-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){main{padding:13px}.metrics{grid-template-columns:repeat(2,1fr)}.status-grid{grid-template-columns:repeat(2,1fr)}header{padding:18px}.diagram-card{padding:4px}.diagram{min-width:720px}.diagram-wrap{overflow-x:auto}}
 </style>
+
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+
+
+  
 </head>
 <body>
 <header>
  <div><h1>INDUSTRIAL WATER QUALITY ANALYSER</h1><div class="sub">Water Treatment Plant • Monitoring &amp; Process Dashboard</div></div>
- <div class="head-right"><div class="pill"><span class="dot"></span>DEVICE: NOT CONNECTED</div><div class="pill">MODE: DASHBOARD PREVIEW</div></div>
+ <div class="head-right"><div class="pill"><span class="dot"></span>
+   
+
+<span id="deviceStatus">DEVICE: NOT CONNECTED</span>
+
+   
+ </div><div class="pill">MODE: DASHBOARD PREVIEW</div></div>
 </header>
 <main>
 <section><h2 class="section-title">Water Quality Parameters</h2><div class="metrics">
- <div class="card"><div class="metric-top"><span>pH LEVEL</span><span>🧪</span></div><div class="value">7.2</div><div class="unit">pH <span class="demo">DEMO</span></div></div>
- <div class="card"><div class="metric-top"><span>TDS</span><span>💧</span></div><div class="value">250</div><div class="unit">ppm <span class="demo">DEMO</span></div></div>
- <div class="card"><div class="metric-top"><span>ELECTRICAL CONDUCTIVITY</span><span>⚡</span></div><div class="value">500</div><div class="unit">µS/cm <span class="demo">DEMO</span></div></div>
- <div class="card"><div class="metric-top"><span>ORP</span><span>◉</span></div><div class="value">650</div><div class="unit">mV <span class="demo">DEMO</span></div></div>
- <div class="card"><div class="metric-top"><span>TURBIDITY</span><span>〰</span></div><div class="value">2.5</div><div class="unit">NTU <span class="demo">DEMO</span></div></div>
- <div class="card"><div class="metric-top"><span>MQ-2 GAS SENSOR</span><span>☁</span></div><div class="value">120</div><div class="unit">Raw value <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>pH LEVEL</span><span>🧪</span></div>
+   <div class="value">N/A</div>
+   
+   
+   
+   
+   <div class="unit">pH <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>TDS</span><span>💧</span></div>
+   
+   
+   
+   
+  <div class="value">N/A</div>
+   
+   
+   
+   
+   
+   <div class="unit">ppm <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>ELECTRICAL CONDUCTIVITY</span><span>⚡</span></div>
+   
+   
+   
+   
+   <div class="value">N/A</div>
+   
+   
+   
+   
+   <div class="unit">µS/cm <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>ORP</span><span>◉</span></div>
+   
+   <div class="value">N/A</div>
+   
+   
+   <div class="unit">mV <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>TURBIDITY</span><span>〰</span>
+ 
+ 
+ 
+ </div><div class="value">N/A</div>
+   
+   
+   <div class="unit">NTU <span class="demo">DEMO</span></div></div>
+ <div class="card"><div class="metric-top"><span>MQ-2 GAS SENSOR</span><span>☁</span></div>
+
+
+
+   <div class="value" id="gasValue">N/A</div>
+   
+   
+   
+   
+   
+   
+   
+   <div class="unit">Raw value <span class="demo">DEMO</span></div></div>
+
+  <div class="card">
+  <div class="metric-top">
+    <span>WATER DISTANCE</span>
+    <span>📏</span>
+  </div>
+  <div class="value" id="distanceValue">N/A</div>
+  <div class="unit">cm</div>
+</div>
+
+
+  
 </div></section>
 <section>
 <h2 class="section-title">Water Treatment Process</h2>
@@ -156,7 +232,12 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 <!-- Water labels inside tanks -->
 <text x="123" y="267" class="svg-label" font-size="12" text-anchor="middle">RAW WATER</text>
 <text x="877" y="333" class="svg-label" font-size="12" text-anchor="middle">TREATED WATER</text>
-<text id="treatedPct" x="877" y="354" class="svg-label" font-size="10" text-anchor="middle">37%</text>
+
+
+<text id="treatedPct" x="877" y="354" class="svg-label" font-size="10" text-anchor="middle">N/A</text>
+
+
+  
 <!-- Pipe route -->
 <path class="pipe-base" d="M218 280 H290 V210 H735 H782"/>
 
@@ -235,59 +316,6 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
   
 
 
-  /* CHLORINE DROPS - FALLING FROM CYLINDER */
-.chlorine-drop {
-  opacity: 0;
-  fill: #ffe66b;
-  filter: url(#glow);
-}
-
-.flow-on .chlorine-drop {
-  animation: chlorineFall 1.5s ease-in infinite;
-}
-
-.flow-on .drop-two {
-  animation-delay: 0.5s;
-}
-
-.flow-on .drop-three {
-  animation-delay: 1s;
-}
-
-@keyframes chlorineFall {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-    transform: translateY(17px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-}
-
-/* WATER COLOUR CHANGE AFTER DOSING POINT */
-.pipe-after {
-  opacity: 0.2;
-  transition: opacity 0.5s ease;
-}
-
-.flow-on .pipe-after {
-  opacity: 1;
-  animation: tealFlow 2s linear infinite;
-}
-
-@keyframes tealFlow {
-  to {
-    stroke-dashoffset: -84;
-  }
-}
 
 
 
@@ -309,7 +337,14 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
  <div class="card status-card"><div class="status-icon">🔔</div><div><div class="status-name">Buzzer</div><div class="status-value green">OFF</div></div></div>
  <div class="card status-card"><div class="status-icon">🔴</div><div><div class="status-name">Red LED</div><div class="status-value red">OFF</div></div></div>
  <div class="card status-card"><div class="status-icon">🟢</div><div><div class="status-name">Green LED</div><div class="status-value green">ON</div></div></div>
- <div class="card status-card"><div class="status-icon">☁</div><div><div class="status-name">MQ-2 Status</div><div class="status-value green">SAFE • DEMO</div></div></div>
+ <div class="card status-card"><div class="status-icon">☁</div><div><div class="status-name">MQ-2 Status</div>
+
+
+   <div class="status-value green" id="gasStatus">N/A</div>
+ 
+ 
+ 
+ </div></div>
 </div></section>
 <div class="footer">Preview dashboard • Sensor values marked DEMO are fixed sample values, not live measurements.</div>
 </main>
@@ -323,7 +358,11 @@ function updateTank(elId,waveId,level,top,bottom){
 function render(){
  updateTank('rawWater','rawWave',rawLevel,70,378);
  updateTank('treatedWater','treatedWave',treatedLevel,70,378);
- document.getElementById('treatedPct').textContent=Math.round(treatedLevel)+'%';
+
+
+document.getElementById('treatedPct').textContent = 'N/A';
+
+  
  document.getElementById('plantDiagram').classList.toggle('flow-on',motorOn);
  document.getElementById('motorBtn').textContent=motorOn?'STOP MOTOR':'START MOTOR';
  document.getElementById('motorStatus').textContent=motorOn?'ON':'OFF';
@@ -338,6 +377,64 @@ function toggleMotor(){
 }
 function resetProcess(){motorOn=false;clearInterval(timer);rawLevel=66;treatedLevel=37;render()}
 render();
+
+
+
+
+
+
+  // LIVE MQTT DATA - EXISTING DESIGN UNCHANGED
+
+const mqttClient = mqtt.connect(
+  "wss://broker.emqx.io:8084/mqtt"
+);
+
+const mqttTopic = "waterquality/plant01/data";
+
+mqttClient.on("connect", function () {
+  console.log("MQTT Connected");
+
+  document.getElementById("deviceStatus").textContent =
+    "DEVICE: CONNECTED";
+
+  mqttClient.subscribe(mqttTopic);
+});
+
+mqttClient.on("offline", function () {
+  document.getElementById("deviceStatus").textContent =
+    "DEVICE: NOT CONNECTED";
+});
+
+mqttClient.on("close", function () {
+  document.getElementById("deviceStatus").textContent =
+    "DEVICE: NOT CONNECTED";
+});
+mqttClient.on("message", function (topic, message) {
+  if (topic !== mqttTopic) return;
+
+  try {
+    const data = JSON.parse(message.toString());
+
+    if (typeof data.distance === "number") {
+      document.getElementById("distanceValue").textContent =
+        data.distance.toFixed(2) + " cm";
+    }
+
+    if (data.gas_status === 0) {
+  document.getElementById("gasValue").textContent = "DANGER";
+  document.getElementById("gasStatus").textContent = "DANGER";
+} else if (data.gas_status === 1) {
+  document.getElementById("gasValue").textContent = "SAFE";
+  document.getElementById("gasStatus").textContent = "SAFE";
+}
+
+  } catch (error) {
+    console.log("Data error:", error);
+  }
+});
+
+  
+  
 </script>
 </body>
 </html>
