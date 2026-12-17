@@ -152,8 +152,20 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 <text id="treatedPct" x="877" y="354" class="svg-label" font-size="10" text-anchor="middle">37%</text>
 <!-- Pipe route -->
 <path class="pipe-base" d="M218 280 H290 V210 H735 H782"/>
-<path class="pipe-flow" d="M218 280 H290 V210 H515"/>
-<path class="pipe-after" d="M515 210 H782"/>
+
+
+
+  <!-- BLUE WATER BEFORE CHLORINE -->
+<path class="pipe-flow"
+      d="M218 280 H290 V210 H611"/>
+
+<!-- TEAL WATER AFTER CHLORINE -->
+<path class="pipe-after"
+      d="M611 210 H782"/>
+
+
+
+  
 <!-- Pump -->
 <text x="278" y="154" class="svg-label" font-size="14">MOTOR / PUMP</text>
 <g id="motorRotor">
@@ -169,18 +181,104 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 <text x="611" y="142" text-anchor="middle" fill="#263b52" font-size="12" font-weight="bold">Cl₂</text>
 <text x="654" y="78" class="svg-label" font-size="13">CHLORINE</text>
 <text x="654" y="95" class="svg-small" font-size="9">Chlorine is added to flowing water</text>
-<path d="M611 200 V210 H655 V237" fill="none" stroke="#e7d96a" stroke-width="3" stroke-dasharray="5 5"/>
-<circle cx="655" cy="210" r="9" fill="#e8dc69" stroke="#fff2a5" stroke-width="2" filter="url(#glow)"/>
 
- <!-- Animated chlorine drops -->
-<circle class="chlorine-drop drop-one" cx="611" cy="193" r="5"/>
-<circle class="chlorine-drop drop-two" cx="611" cy="193" r="5"/>
-<circle class="chlorine-drop drop-three" cx="611" cy="193" r="5"/>
 
-<!-- Treated water moving after chlorine mixing -->
-<circle class="post-dose-drop" cx="655" cy="210" r="5"/>
-<circle class="post-dose-drop post-dose-two" cx="655" cy="210" r="5"/>
 
+
+
+  <!-- CHLORINE DIRECT DOSING -->
+<path d="M611 200 V210"
+      fill="none"
+      stroke="#e7d96a"
+      stroke-width="3"
+      stroke-dasharray="4 4"/>
+
+<!-- DOSING POINT -->
+<circle cx="611" cy="210" r="9"
+        fill="#e8dc69"
+        stroke="#fff2a5"
+        stroke-width="2"
+        filter="url(#glow)"/>
+
+<!-- FALLING CHLORINE DROPS -->
+<circle class="chlorine-drop drop-one"
+        cx="611" cy="195" r="4"/>
+
+<circle class="chlorine-drop drop-two"
+        cx="611" cy="195" r="4"/>
+
+<circle class="chlorine-drop drop-three"
+        cx="611" cy="195" r="4"/>
+
+<text x="611" y="247"
+      text-anchor="middle"
+      class="svg-small"
+      font-size="9">CHLORINE MIXING POINT</text>
+
+
+
+
+  
+
+
+  /* CHLORINE DROPS - FALLING FROM CYLINDER */
+.chlorine-drop {
+  opacity: 0;
+  fill: #ffe66b;
+  filter: url(#glow);
+}
+
+.flow-on .chlorine-drop {
+  animation: chlorineFall 1.5s ease-in infinite;
+}
+
+.flow-on .drop-two {
+  animation-delay: 0.5s;
+}
+
+.flow-on .drop-three {
+  animation-delay: 1s;
+}
+
+@keyframes chlorineFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(17px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* WATER COLOUR CHANGE AFTER DOSING POINT */
+.pipe-after {
+  opacity: 0.2;
+  transition: opacity 0.5s ease;
+}
+
+.flow-on .pipe-after {
+  opacity: 1;
+  animation: tealFlow 2s linear infinite;
+}
+
+@keyframes tealFlow {
+  to {
+    stroke-dashoffset: -84;
+  }
+}
+
+
+
+
+  
 
 
  
