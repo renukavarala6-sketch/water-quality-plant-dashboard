@@ -200,6 +200,24 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 </div>
 
 
+
+  
+<div class="card">
+  <div class="metric-top"><span>WATER LEVEL</span><span>💧</span></div>
+  <div class="value" id="waterLevelValue">N/A</div>
+  <div class="unit">%</div>
+</div>
+
+<div class="card">
+  <div class="metric-top"><span>CHLORINE</span><span>🧪</span></div>
+  <div class="value" id="chlorineValue">N/A</div>
+  <div class="unit">mg/L</div>
+</div>
+
+
+  
+
+
   
 </div></section>
 <section>
@@ -409,30 +427,52 @@ mqttClient.on("close", function () {
   document.getElementById("deviceStatus").textContent =
     "DEVICE: NOT CONNECTED";
 });
+
+
+
+
 mqttClient.on("message", function (topic, message) {
   if (topic !== mqttTopic) return;
 
   try {
     const data = JSON.parse(message.toString());
 
-    if (typeof data.distance === "number") {
-      document.getElementById("distanceValue").textContent =
-        data.distance.toFixed(2) + " cm";
+    const fields = {
+      distance_cm: ["distanceValue", " cm"],
+      water_level: ["waterLevelValue", " %"],
+      ph: ["phValue", ""],
+      orp: ["orpValue", " mV"],
+      turbidity: ["turbidityValue", " NTU"],
+      ec: ["ecValue", " µS/cm"],
+      tds: ["tdsValue", " ppm"],
+      chlorine: ["chlorineValue", " mg/L"]
+    };
+
+    for (const [key, info] of Object.entries(fields)) {
+      const element = document.getElementById(info[0]);
+
+      if (element && typeof data[key] === "number") {
+        element.textContent =
+          data[key].toFixed(2) + info[1];
+      }
     }
 
-    if (data.gas_status === 0) {
-  document.getElementById("gasValue").textContent = "DANGER";
-  document.getElementById("gasStatus").textContent = "DANGER";
-} else if (data.gas_status === 1) {
-  document.getElementById("gasValue").textContent = "SAFE";
-  document.getElementById("gasStatus").textContent = "SAFE";
-}
+    if (typeof data.gas_status === "number") {
+      const gas = data.gas_status === 0 ? "DANGER" : "SAFE";
+
+      document.getElementById("gasValue").textContent = gas;
+      document.getElementById("gasStatus").textContent = gas;
+    }
 
   } catch (error) {
-    console.log("Data error:", error);
+    console.log("MQTT Data Error:", error);
   }
 });
 
+
+
+
+  
   
   
 </script>
