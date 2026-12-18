@@ -11,7 +11,31 @@ header{padding:22px 28px;border-bottom:1px solid #2a3b55;display:flex;justify-co
 h1{font-size:clamp(20px,3vw,29px);margin:0 0 6px;letter-spacing:.3px}.sub{color:var(--muted);font-size:13px}
 .head-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{border:1px solid #334861;background:#14263e;padding:9px 13px;border-radius:20px;font-size:12px;color:#b3c3d6}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:7px}
 main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-title{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:#c3d7e9;margin:0 0 12px}
-.metrics{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:12px}.card{background:linear-gradient(145deg,#14263e,#102137);border:1px solid #30465f;border-radius:14px;padding:16px;box-shadow:0 8px 22px #0002}
+
+
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.card {
+  background: linear-gradient(145deg,#14263e,#102137);
+  border: 1px solid #30465f;
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+  min-height: 125px;
+  box-shadow: 0 8px 22px #0002;
+}
+
+
+  
+
+
+  
 .metric-top{display:flex;justify-content:space-between;align-items:center;color:#b2c4d8;font-size:12px}.metric-icon{font-size:18px}.value{font-size:27px;font-weight:700;margin:13px 0 4px}.unit{font-size:12px;color:#a9bbce}.demo{font-size:10px;color:var(--amber);border:1px solid #725f36;padding:3px 6px;border-radius:10px}
 .diagram-card{background:linear-gradient(145deg,#121f35,#101b30);border:1px solid #30445f;border-radius:14px;padding:10px 12px;overflow:hidden}
 .diagram{width:100%;height:auto;display:block}
@@ -108,8 +132,32 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
   from{filter:brightness(1)}
   to{filter:brightness(1.5) drop-shadow(0 0 8px #43d5ff)}
 }
-@media(max-width:1050px){.metrics{grid-template-columns:repeat(3,1fr)}.status-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){main{padding:13px}.metrics{grid-template-columns:repeat(2,1fr)}.status-grid{grid-template-columns:repeat(2,1fr)}header{padding:18px}.diagram-card{padding:4px}.diagram{min-width:720px}.diagram-wrap{overflow-x:auto}}
+
+
+@media(max-width:1050px){
+  .status-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+
+
+
+
+
+  @media(max-width:650px){
+  main{padding:13px}
+  .metrics{grid-template-columns:repeat(7,minmax(100px,1fr));overflow-x:auto}
+  .status-grid{grid-template-columns:repeat(2,1fr)}
+  header{padding:18px}
+  .diagram-card{padding:4px}
+  .diagram{min-width:720px}
+  .diagram-wrap{overflow-x:auto}
+}
+
+
+
+
+  
+
 </style>
 
 
@@ -133,7 +181,7 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 <main>
 <section><h2 class="section-title">Water Quality Parameters</h2><div class="metrics">
  <div class="card"><div class="metric-top"><span>pH LEVEL</span><span>🧪</span></div>
-   <div class="value">N/A</div>
+   <div class="value" id="phValue">N/A</div>
    
    
    
@@ -144,7 +192,7 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
    
    
    
-  <div class="value">N/A</div>
+  <div class="value" id="tdsValue">N/A</div>
    
    
    
@@ -154,7 +202,7 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
  
  <div class="card"><div class="metric-top"><span>ORP</span><span>◉</span></div>
    
-   <div class="value">N/A</div>
+   <div class="value" id="orpValue">N/A</div>
    
    
    <div class="unit">mV <span class="demo">DEMO</span></div></div>
@@ -162,32 +210,26 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
  
  
  
- </div><div class="value">N/A</div>
+ <div class="value" id="turbidityValue">N/A</div>
    
    
    <div class="unit">NTU <span class="demo">DEMO</span></div></div>
- <div class="card"><div class="metric-top"><span>MQ-2 GAS SENSOR</span><span>☁</span></div>
 
 
 
-   <div class="value" id="gasValue">N/A</div>
-   
-   
-   <div class="card">
-  <div class="metric-top">
-    <span>WATER LEVEL</span>
-    <span>💧</span>
-  </div>
+
+
+  <div class="card">
+  <div class="metric-top"><span>MQ-2 GAS SENSOR</span><span>☁</span></div>
+  <div class="value" id="gasValue">N/A</div>
+  <div class="unit">Gas Status</div>
+</div>
+
+<div class="card">
+  <div class="metric-top"><span>WATER LEVEL</span><span>💧</span></div>
   <div class="value" id="waterLevelValue">N/A</div>
   <div class="unit">Percentage (%)</div>
 </div>
-   
-   
-   
-   
-  
-
-
 
 <div class="card">
   <div class="metric-top"><span>CHLORINE</span><span>🧪</span></div>
