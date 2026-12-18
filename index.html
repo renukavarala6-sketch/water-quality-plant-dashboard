@@ -151,17 +151,7 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
    
    
    <div class="unit">ppm <span class="demo">DEMO</span></div></div>
- <div class="card"><div class="metric-top"><span>ELECTRICAL CONDUCTIVITY</span><span>⚡</span></div>
-   
-   
-   
-   
-   <div class="value">N/A</div>
-   
-   
-   
-   
-   <div class="unit">µS/cm <span class="demo">DEMO</span></div></div>
+ 
  <div class="card"><div class="metric-top"><span>ORP</span><span>◉</span></div>
    
    <div class="value">N/A</div>
@@ -183,30 +173,21 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
    <div class="value" id="gasValue">N/A</div>
    
    
-   
-   
-   
-   
-   
-   <div class="unit">Raw value <span class="demo">DEMO</span></div></div>
-
-  <div class="card">
+   <div class="card">
   <div class="metric-top">
-    <span>WATER DISTANCE</span>
-    <span>📏</span>
+    <span>WATER LEVEL</span>
+    <span>💧</span>
   </div>
-  <div class="value" id="distanceValue">N/A</div>
-  <div class="unit">cm</div>
-</div>
-
-
-
-  
-<div class="card">
-  <div class="metric-top"><span>WATER LEVEL</span><span>💧</span></div>
   <div class="value" id="waterLevelValue">N/A</div>
-  <div class="unit">%</div>
+  <div class="unit">Percentage (%)</div>
 </div>
+   
+   
+   
+   
+  
+
+
 
 <div class="card">
   <div class="metric-top"><span>CHLORINE</span><span>🧪</span></div>
@@ -438,12 +419,12 @@ mqttClient.on("message", function (topic, message) {
     const data = JSON.parse(message.toString());
 
     const fields = {
-      distance_cm: ["distanceValue", " cm"],
+      
       water_level: ["waterLevelValue", " %"],
       ph: ["phValue", ""],
       orp: ["orpValue", " mV"],
       turbidity: ["turbidityValue", " NTU"],
-      ec: ["ecValue", " µS/cm"],
+    
       tds: ["tdsValue", " ppm"],
       chlorine: ["chlorineValue", " mg/L"]
     };
