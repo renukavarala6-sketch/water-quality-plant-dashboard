@@ -156,6 +156,21 @@ main{max-width:1450px;margin:auto;padding:22px;display:grid;gap:18px}.section-ti
 
 
 
+  /* NEW METRICS LAYOUT */
+.metrics {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 12px;
+  width: 100%;
+}
+
+.metrics > .card {
+  min-width: 0;
+  min-height: 125px;
+  padding: 12px;
+}
+
+
   
 
 </style>
@@ -498,6 +513,23 @@ mqttClient.on("message", function (topic, message) {
   
   
   
+</script>
+
+
+
+  <!-- NEW CODE: FIX 7 SENSOR CARDS LAYOUT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const metrics = document.querySelector(".metrics");
+
+  if (metrics) {
+    const cards = metrics.querySelectorAll(".card");
+
+    cards.forEach(function(card) {
+      metrics.appendChild(card);
+    });
+  }
+});
 </script>
 </body>
 </html>
